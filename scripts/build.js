@@ -164,6 +164,20 @@ async function build() {
   const glZhHead = glZhHtml.slice(0, glZhHtml.indexOf('</head>'));
   const pairingHead = pairingHtml.slice(0, pairingHtml.indexOf('</head>'));
   const pairingZhHead = pairingZhHtml.slice(0, pairingZhHtml.indexOf('</head>'));
+  const pairingMathDebug = (fileHtml) =>
+    [...fileHtml.matchAll(/<div class="gl-display-math">([\s\S]*?)<\/div>/g)]
+      .slice(0, 3)
+      .map((match) => ({
+        hasParagraphTag: /<\/?p\b/i.test(match[1]),
+        hasBreakTag: /<br\b/i.test(match[1]),
+        starts: match[1].slice(0, 450),
+        ends: match[1].slice(-120)
+      }));
+  console.log('PAIRING_MATH_DEBUG', JSON.stringify({
+    english: pairingMathDebug(pairingHtml),
+    chinese: pairingMathDebug(pairingZhHtml)
+  }));
+
   const lowerHtml = html.toLowerCase();
 
   const checks = {
