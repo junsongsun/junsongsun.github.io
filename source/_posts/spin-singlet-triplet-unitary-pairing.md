@@ -36,9 +36,9 @@ Consider a translationally invariant spinful superconductor. In the Nambu basis
 <div class="gl-display-math">
 $$
 
-\Psi_{\mathbf k}=
-(c_{\mathbf k\uparrow},c_{\mathbf k\downarrow},
-c^\dagger_{-\mathbf k\uparrow},c^\dagger_{-\mathbf k\downarrow})^T,
+&#92;Psi_{&#92;mathbf k}=
+(c_{&#92;mathbf k&#92;uparrow},c_{&#92;mathbf k&#92;downarrow},
+c^&#92;dagger_{-&#92;mathbf k&#92;uparrow},c^&#92;dagger_{-&#92;mathbf k&#92;downarrow})^T,
 
 $$
 </div>
@@ -49,11 +49,11 @@ a common convention for the BdG Hamiltonian is
 <div class="gl-display-math">
 $$
 
-\mathcal H_{\mathrm{BdG}}(\mathbf k)=
-\begin{pmatrix}
-h(\mathbf k) & \Delta(\mathbf k)\\
-\Delta^\dagger(\mathbf k) & -h^T(-\mathbf k)
-\end{pmatrix}.
+&#92;mathcal H_{&#92;mathrm{BdG}}(&#92;mathbf k)=
+&#92;begin{pmatrix}
+h(&#92;mathbf k) & &#92;Delta(&#92;mathbf k)&#92;&#92;
+&#92;Delta^&#92;dagger(&#92;mathbf k) & -h^T(-&#92;mathbf k)
+&#92;end{pmatrix}.
 
 $$
 </div>
@@ -64,10 +64,10 @@ The quasiparticle wave function satisfies
 <div class="gl-display-math">
 $$
 
-\mathcal H_{\mathrm{BdG}}(\mathbf k)
-\begin{pmatrix}u(\mathbf k)\\v(\mathbf k)\end{pmatrix}
-=E(\mathbf k)
-\begin{pmatrix}u(\mathbf k)\\v(\mathbf k)\end{pmatrix}.
+&#92;mathcal H_{&#92;mathrm{BdG}}(&#92;mathbf k)
+&#92;begin{pmatrix}u(&#92;mathbf k)&#92;&#92;v(&#92;mathbf k)&#92;end{pmatrix}
+=E(&#92;mathbf k)
+&#92;begin{pmatrix}u(&#92;mathbf k)&#92;&#92;v(&#92;mathbf k)&#92;end{pmatrix}.
 
 $$
 </div>
@@ -82,7 +82,7 @@ The pair amplitude changes sign when the two electrons are exchanged. In the spi
 <div class="gl-display-math">
 $$
 
-\boxed{\Delta(\mathbf k)=-\Delta^T(-\mathbf k).}
+&#92;boxed{&#92;Delta(&#92;mathbf k)=-&#92;Delta^T(-&#92;mathbf k).}
 
 $$
 </div>
@@ -93,8 +93,8 @@ More generally, retaining orbital labels and Matsubara frequency,
 <div class="gl-display-math">
 $$
 
-\Delta_{\alpha a,\beta b}(\mathbf k,i\omega_n)
-=-\Delta_{\beta b,\alpha a}(-\mathbf k,-i\omega_n).
+&#92;Delta_{&#92;alpha a,&#92;beta b}(&#92;mathbf k,i&#92;omega_n)
+=-&#92;Delta_{&#92;beta b,&#92;alpha a}(-&#92;mathbf k,-i&#92;omega_n).
 
 $$
 </div>
@@ -109,9 +109,9 @@ For a two-component spin-$1/2$ degree of freedom, any $2\times2$ gap matrix can 
 <div class="gl-display-math">
 $$
 
-\boxed{\Delta(\mathbf k)=
-\left[\psi(\mathbf k)\sigma_0+
-\mathbf d(\mathbf k)\cdot\boldsymbol\sigma\right]i\sigma_y.}
+&#92;boxed{&#92;Delta(&#92;mathbf k)=
+&#92;left[&#92;psi(&#92;mathbf k)&#92;sigma_0+
+&#92;mathbf d(&#92;mathbf k)&#92;cdot&#92;boldsymbol&#92;sigma&#92;right]i&#92;sigma_y.}
 
 $$
 </div>
@@ -124,11 +124,11 @@ In explicit matrix form,
 <div class="gl-display-math">
 $$
 
-\Delta=
-\begin{pmatrix}
--d_x+i d_y & \psi+d_z\\
--\psi+d_z & d_x+i d_y
-\end{pmatrix}.
+&#92;Delta=
+&#92;begin{pmatrix}
+-d_x+i d_y & &#92;psi+d_z&#92;&#92;
+-&#92;psi+d_z & d_x+i d_y
+&#92;end{pmatrix}.
 
 $$
 </div>
@@ -141,10 +141,10 @@ The spin-singlet state has total spin $S=0$:
 <div class="gl-display-math">
 $$
 
-|0,0\rangle=
-\frac{1}{\sqrt2}
-\left(|\uparrow\downarrow\rangle-
-|\downarrow\uparrow\rangle\right).
+|0,0&#92;rangle=
+&#92;frac{1}{&#92;sqrt2}
+&#92;left(|&#92;uparrow&#92;downarrow&#92;rangle-
+|&#92;downarrow&#92;uparrow&#92;rangle&#92;right).
 
 $$
 </div>
@@ -155,8 +155,8 @@ Its spin wave function is antisymmetric under exchange. The corresponding gap ma
 <div class="gl-display-math">
 $$
 
-\Delta_s(\mathbf k)=\psi(\mathbf k)i\sigma_y
-=\begin{pmatrix}0&\psi\\-\psi&0\end{pmatrix}.
+&#92;Delta_s(&#92;mathbf k)=&#92;psi(&#92;mathbf k)i&#92;sigma_y
+=&#92;begin{pmatrix}0&&#92;psi&#92;&#92;-&#92;psi&0&#92;end{pmatrix}.
 
 $$
 </div>
@@ -171,12 +171,12 @@ The spin-triplet sector has total spin $S=1$ and contains three spin states:
 <div class="gl-display-math">
 $$
 
-\begin{aligned}
-|1,1\rangle&=|\uparrow\uparrow\rangle,\\
-|1,0\rangle&=\frac{1}{\sqrt2}
-\left(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle\right),\\
-|1,-1\rangle&=|\downarrow\downarrow\rangle.
-\end{aligned}
+&#92;begin{aligned}
+|1,1&#92;rangle&=|&#92;uparrow&#92;uparrow&#92;rangle,&#92;&#92;
+|1,0&#92;rangle&=&#92;frac{1}{&#92;sqrt2}
+&#92;left(|&#92;uparrow&#92;downarrow&#92;rangle+|&#92;downarrow&#92;uparrow&#92;rangle&#92;right),&#92;&#92;
+|1,-1&#92;rangle&=|&#92;downarrow&#92;downarrow&#92;rangle.
+&#92;end{aligned}
 
 $$
 </div>
@@ -195,8 +195,8 @@ For a spin-space gap matrix, define a unitary state by
 <div class="gl-display-math">
 $$
 
-\boxed{\Delta(\mathbf k)\Delta^\dagger(\mathbf k)
-=D(\mathbf k)\sigma_0,\qquad D(\mathbf k)\geq0.}
+&#92;boxed{&#92;Delta(&#92;mathbf k)&#92;Delta^&#92;dagger(&#92;mathbf k)
+=D(&#92;mathbf k)&#92;sigma_0,&#92;qquad D(&#92;mathbf k)&#92;geq0.}
 
 $$
 </div>
@@ -213,8 +213,8 @@ For $\Delta_s=\psi i\sigma_y$,
 <div class="gl-display-math">
 $$
 
-\Delta_s\Delta_s^\dagger
-=|\psi|^2\sigma_0.
+&#92;Delta_s&#92;Delta_s^&#92;dagger
+=|&#92;psi|^2&#92;sigma_0.
 
 $$
 </div>
@@ -229,7 +229,7 @@ For a pure triplet,
 <div class="gl-display-math">
 $$
 
-\Delta_t=(\mathbf d\cdot\boldsymbol\sigma)i\sigma_y.
+&#92;Delta_t=(&#92;mathbf d&#92;cdot&#92;boldsymbol&#92;sigma)i&#92;sigma_y.
 
 $$
 </div>
@@ -240,10 +240,10 @@ Using
 <div class="gl-display-math">
 $$
 
-(\mathbf a\cdot\boldsymbol\sigma)
-(\mathbf b\cdot\boldsymbol\sigma)
-=(\mathbf a\cdot\mathbf b)\sigma_0
-+i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma,
+(&#92;mathbf a&#92;cdot&#92;boldsymbol&#92;sigma)
+(&#92;mathbf b&#92;cdot&#92;boldsymbol&#92;sigma)
+=(&#92;mathbf a&#92;cdot&#92;mathbf b)&#92;sigma_0
++i(&#92;mathbf a&#92;times&#92;mathbf b)&#92;cdot&#92;boldsymbol&#92;sigma,
 
 $$
 </div>
@@ -254,9 +254,9 @@ one obtains
 <div class="gl-display-math">
 $$
 
-\boxed{\Delta_t\Delta_t^\dagger
-=|\mathbf d|^2\sigma_0+
-i(\mathbf d\times\mathbf d^*)\cdot\boldsymbol\sigma.}
+&#92;boxed{&#92;Delta_t&#92;Delta_t^&#92;dagger
+=|&#92;mathbf d|^2&#92;sigma_0+
+i(&#92;mathbf d&#92;times&#92;mathbf d^*)&#92;cdot&#92;boldsymbol&#92;sigma.}
 
 $$
 </div>
@@ -267,8 +267,8 @@ Introduce
 <div class="gl-display-math">
 $$
 
-\boxed{\mathbf q(\mathbf k)=
-i\,\mathbf d(\mathbf k)\times\mathbf d^*(\mathbf k).}
+&#92;boxed{&#92;mathbf q(&#92;mathbf k)=
+i&#92;,&#92;mathbf d(&#92;mathbf k)&#92;times&#92;mathbf d^*(&#92;mathbf k).}
 
 $$
 </div>
@@ -279,10 +279,10 @@ The vector $\mathbf q$ is real. The unitary criterion becomes
 <div class="gl-display-math">
 $$
 
-\begin{aligned}
-\text{unitary triplet:}\quad&\mathbf q=0,\\
-\text{nonunitary triplet:}\quad&\mathbf q\neq0.
-\end{aligned}
+&#92;begin{aligned}
+&#92;text{unitary triplet:}&#92;quad&&#92;mathbf q=0,&#92;&#92;
+&#92;text{nonunitary triplet:}&#92;quad&&#92;mathbf q&#92;neq0.
+&#92;end{aligned}
 
 $$
 </div>
@@ -301,8 +301,8 @@ In the usual spin-triplet setting, $\mathbf q$ measures the spin-polarized part 
 <div class="gl-display-math">
 $$
 
-\mathbf d(\mathbf k)=
-\Delta_0(\sin k_x+i\sin k_y)\,\hat{\mathbf z}.
+&#92;mathbf d(&#92;mathbf k)=
+&#92;Delta_0(&#92;sin k_x+i&#92;sin k_y)&#92;,&#92;hat{&#92;mathbf z}.
 
 $$
 </div>
@@ -313,7 +313,7 @@ The scalar factor is complex, but the vector direction is fixed. Consequently $\
 <div class="gl-display-math">
 $$
 
-\text{unitary}\;\not\Rightarrow\;\text{time-reversal invariant}.
+&#92;text{unitary}&#92;;&#92;not&#92;Rightarrow&#92;;&#92;text{time-reversal invariant}.
 
 $$
 </div>
@@ -324,8 +324,8 @@ $$
 <div class="gl-display-math">
 $$
 
-\mathbf d(\mathbf k)=
-\frac{\Delta_0 f(\mathbf k)}{\sqrt2}(1,i,0),
+&#92;mathbf d(&#92;mathbf k)=
+&#92;frac{&#92;Delta_0 f(&#92;mathbf k)}{&#92;sqrt2}(1,i,0),
 
 $$
 </div>
@@ -336,9 +336,9 @@ with real $\Delta_0$. Then
 <div class="gl-display-math">
 $$
 
-\Delta_{\uparrow\uparrow}
-=-d_x+i d_y=-\sqrt2\Delta_0 f,\qquad
-\Delta_{\downarrow\downarrow}
+&#92;Delta_{&#92;uparrow&#92;uparrow}
+=-d_x+i d_y=-&#92;sqrt2&#92;Delta_0 f,&#92;qquad
+&#92;Delta_{&#92;downarrow&#92;downarrow}
 =d_x+i d_y=0.
 
 $$
@@ -360,7 +360,7 @@ For the general gap
 <div class="gl-display-math">
 $$
 
-\Delta=(\psi\sigma_0+\mathbf d\cdot\boldsymbol\sigma)i\sigma_y,
+&#92;Delta=(&#92;psi&#92;sigma_0+&#92;mathbf d&#92;cdot&#92;boldsymbol&#92;sigma)i&#92;sigma_y,
 
 $$
 </div>
@@ -371,11 +371,11 @@ direct multiplication gives
 <div class="gl-display-math">
 $$
 
-\boxed{
-\Delta\Delta^\dagger=
-(|\psi|^2+|\mathbf d|^2)\sigma_0+
-\left[\psi^*\mathbf d+\psi\mathbf d^*
-+i\mathbf d\times\mathbf d^*\right]\cdot\boldsymbol\sigma.
+&#92;boxed{
+&#92;Delta&#92;Delta^&#92;dagger=
+(|&#92;psi|^2+|&#92;mathbf d|^2)&#92;sigma_0+
+&#92;left[&#92;psi^*&#92;mathbf d+&#92;psi&#92;mathbf d^*
++i&#92;mathbf d&#92;times&#92;mathbf d^*&#92;right]&#92;cdot&#92;boldsymbol&#92;sigma.
 }
 
 $$
@@ -387,9 +387,9 @@ The general unitary condition is therefore
 <div class="gl-display-math">
 $$
 
-\boxed{
-\psi^*\mathbf d+\psi\mathbf d^*
-+i\mathbf d\times\mathbf d^*=0.
+&#92;boxed{
+&#92;psi^*&#92;mathbf d+&#92;psi&#92;mathbf d^*
++i&#92;mathbf d&#92;times&#92;mathbf d^*=0.
 }
 
 $$
@@ -407,7 +407,7 @@ Parity is different from spin exchange. In a crystal with inversion symmetry, a 
 <div class="gl-display-math">
 $$
 
-\mathbf k\longrightarrow-\mathbf k.
+&#92;mathbf k&#92;longrightarrow-&#92;mathbf k.
 
 $$
 </div>
@@ -418,7 +418,7 @@ For a single-orbital basis in which inversion acts trivially on the orbital labe
 <div class="gl-display-math">
 $$
 
-\Delta(-\mathbf k)=+\Delta(\mathbf k),
+&#92;Delta(-&#92;mathbf k)=+&#92;Delta(&#92;mathbf k),
 
 $$
 </div>
@@ -429,7 +429,7 @@ whereas an odd-parity gap obeys
 <div class="gl-display-math">
 $$
 
-\Delta(-\mathbf k)=-\Delta(\mathbf k).
+&#92;Delta(-&#92;mathbf k)=-&#92;Delta(&#92;mathbf k).
 
 $$
 </div>
@@ -446,7 +446,7 @@ For a single orbital and even-frequency pairing, the Pauli constraint reduces to
 <div class="gl-display-math">
 $$
 
-\Delta(\mathbf k)=-\Delta^T(-\mathbf k).
+&#92;Delta(&#92;mathbf k)=-&#92;Delta^T(-&#92;mathbf k).
 
 $$
 </div>
@@ -457,7 +457,7 @@ The singlet spin matrix $i\sigma_y$ is antisymmetric, so its momentum coefficien
 <div class="gl-display-math">
 $$
 
-\psi(-\mathbf k)=+\psi(\mathbf k).
+&#92;psi(-&#92;mathbf k)=+&#92;psi(&#92;mathbf k).
 
 $$
 </div>
@@ -468,7 +468,7 @@ The triplet spin matrices $(\sigma_i i\sigma_y)$ are symmetric, so their momentu
 <div class="gl-display-math">
 $$
 
-\mathbf d(-\mathbf k)=-\mathbf d(\mathbf k).
+&#92;mathbf d(-&#92;mathbf k)=-&#92;mathbf d(&#92;mathbf k).
 
 $$
 </div>
@@ -479,12 +479,12 @@ Thus, in this familiar setting,
 <div class="gl-display-math">
 $$
 
-\boxed{
-\begin{array}{c|c|c}
-\text{spin structure}&\text{momentum parity}&\text{typical label}\\ \hline
-\text{singlet}&\text{even}&\text{even-parity singlet}\\
-\text{triplet}&\text{odd}&\text{odd-parity triplet}
-\end{array}}
+&#92;boxed{
+&#92;begin{array}{c|c|c}
+&#92;text{spin structure}&&#92;text{momentum parity}&&#92;text{typical label}&#92;&#92; &#92;hline
+&#92;text{singlet}&&#92;text{even}&&#92;text{even-parity singlet}&#92;&#92;
+&#92;text{triplet}&&#92;text{odd}&&#92;text{odd-parity triplet}
+&#92;end{array}}
 
 $$
 </div>
@@ -511,10 +511,10 @@ Odd-frequency pairing provides another possibility. For a single orbital, a spin
 <div class="gl-display-math">
 $$
 
-(\text{spin exchange})\times
-(\text{orbital exchange})\times
-(\text{momentum parity})\times
-(\text{frequency parity})=-1.
+(&#92;text{spin exchange})&#92;times
+(&#92;text{orbital exchange})&#92;times
+(&#92;text{momentum parity})&#92;times
+(&#92;text{frequency parity})=-1.
 
 $$
 </div>
@@ -560,8 +560,8 @@ For a pure triplet,
 <div class="gl-display-math">
 $$
 
-\Delta\Delta^\dagger=
-|\mathbf d|^2\sigma_0+\mathbf q\cdot\boldsymbol\sigma.
+&#92;Delta&#92;Delta^&#92;dagger=
+|&#92;mathbf d|^2&#92;sigma_0+&#92;mathbf q&#92;cdot&#92;boldsymbol&#92;sigma.
 
 $$
 </div>
@@ -572,10 +572,10 @@ Since the two eigenvalues of $\mathbf q\cdot\boldsymbol\sigma$ are $\pm|\mathbf 
 <div class="gl-display-math">
 $$
 
-\boxed{
-E_\pm(\mathbf k)=
-\sqrt{\xi_{\mathbf k}^2+|\mathbf d(\mathbf k)|^2
-\pm|\mathbf q(\mathbf k)|}.
+&#92;boxed{
+E_&#92;pm(&#92;mathbf k)=
+&#92;sqrt{&#92;xi_{&#92;mathbf k}^2+|&#92;mathbf d(&#92;mathbf k)|^2
+&#92;pm|&#92;mathbf q(&#92;mathbf k)|}.
 }
 
 $$
