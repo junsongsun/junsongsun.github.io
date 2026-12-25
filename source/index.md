@@ -1,3 +1,8 @@
+---
+title: Home
+date: 2026-12-25 09:00:00
+---
+
 <style>
 /* Homepage-only layout overrides: keep the landing page outside the blog-card chrome. */
 body:has(.research-home) #page-header { display: none !important; }
@@ -15,11 +20,6 @@ body:has(.research-home) .research-home { max-width: 1160px; margin: 0 auto; }
   body:has(.research-home) #content-inner { padding: 1rem !important; }
 }
 </style>
-
----
-title: Home
-date: 2026-12-25 09:00:00
----
 
 <div class="research-home">
   <section class="research-hero-v2">
