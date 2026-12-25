@@ -18,14 +18,26 @@ function collectJavaScript(directory) {
 async function build() {
   await hexo.init();
 
+  // Explicitly load the root site/theme configuration. The custom build
+  // initializes Butterfly programmatically, so do not rely on Hexo's
+  // automatic theme-config merge.
+  const yaml = require('js-yaml');
+  const siteConfig = yaml.load(fs.readFileSync(path.join(root, '_config.yml'), 'utf8')) || {};
+  const butterflyConfigPath = path.join(root, '_config.butterfly.yml');
+  const butterflyConfig = yaml.load(fs.readFileSync(butterflyConfigPath, 'utf8')) || {};
+  Object.assign(hexo.config, siteConfig);
   hexo.config.theme = 'butterfly';
   hexo.theme_dir = path.join(root, 'themes', 'butterfly') + path.sep;
   hexo.theme_script_dir = path.join(hexo.theme_dir, 'scripts') + path.sep;
   hexo.theme = new Theme(hexo, {
     ignored: ['**/themes/*/node_modules/**', '**/themes/*/.git/**']
   });
+  Object.assign(hexo.theme.config, butterflyConfig);
 
   console.log('THEME_CHECK', JSON.stringify({
+    siteTitle: hexo.config.title,
+    themeAuthor: hexo.theme.config.aside && hexo.theme.config.aside.card_author && hexo.theme.config.aside.card_author.name,
+    customHeadInject: hexo.theme.config.inject && hexo.theme.config.inject.head,
     configuredTheme: hexo.config.theme,
     themeDir: hexo.theme_dir,
     themeBase: hexo.theme.base,
