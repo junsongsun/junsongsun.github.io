@@ -4,7 +4,7 @@
   "private": true,
   "description": "Personal research knowledge base and physics notes",
   "scripts": {
-    "build": "node -e \"const Hexo=require('hexo');const hexo=new Hexo(process.cwd(),{});hexo.init().then(()=>hexo.load()).then(()=>hexo.call('generate')).then(()=>hexo.exit()).catch(err=>{console.error(err);process.exit(1)})\"",
+    "build": "node -e \"const Hexo=require('hexo');const hexo=new Hexo(process.cwd(),{});hexo.init().then(()=>{hexo.extend.renderer.register('md','html',require('hexo-renderer-marked'));return hexo.load()}).then(()=>hexo.call('generate')).then(()=>hexo.exit()).catch(err=>{console.error(err);process.exit(1)})\"",
     "clean": "hexo clean",
     "server": "hexo server"
   },
