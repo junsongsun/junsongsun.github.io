@@ -4,7 +4,7 @@
   "private": true,
   "description": "Personal research knowledge base and physics notes",
   "scripts": {
-    "build": "node -e \"const Hexo=require('hexo');const hexo=new Hexo(process.cwd(),{});hexo.init().then(()=>Promise.all(['hexo-renderer-marked','hexo-renderer-pug','hexo-renderer-stylus'].map(name=>hexo.loadPlugin(require.resolve(name)))).then(()=>hexo.load())).then(()=>hexo.call('generate')).then(()=>hexo.exit()).catch(err=>{console.error(err);process.exit(1)})\"",
+    "build": "node -e \"const Hexo=require('hexo');const hexo=new Hexo(process.cwd(),{});hexo.init().then(()=>Promise.all(['hexo-renderer-marked','hexo-renderer-pug','hexo-renderer-stylus'].map(name=>hexo.loadPlugin(require.resolve(name)))).then(()=>hexo.load())).then(()=>{console.log('THEME_DIAG',JSON.stringify({theme:hexo.config.theme,theme_dir:hexo.config.theme_dir,source_dir:hexo.config.source_dir,themeObject:hexo.theme?Object.keys(hexo.theme):null,themeViews:hexo.theme&&hexo.theme.views?Object.keys(hexo.theme.views):null,layoutDir:require('fs').existsSync('themes/butterfly/layout'),pugRenderer:hexo.extend.renderer.list()}));return hexo.call('generate')}).then(()=>hexo.exit()).catch(err=>{console.error(err);process.exit(1)})\"",
     "clean": "hexo clean",
     "server": "hexo server"
   },
