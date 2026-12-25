@@ -4,7 +4,7 @@
   "private": true,
   "description": "Personal research knowledge base and physics notes",
   "scripts": {
-    "build": "node -e \"const Hexo=require('hexo');const hexo=new Hexo(process.cwd(),{});hexo.init().then(()=>hexo.call('generate')).then(()=>hexo.exit()).catch(err=>{console.error(err);process.exit(1)})\"",
+    "build": "hexo clean && hexo generate",
     "clean": "hexo clean",
     "server": "hexo server"
   },
@@ -19,6 +19,7 @@
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-theme-butterfly": "^5.4.3",
     "hexo-generator-searchdb": "^1.5.0",
-    "hexo-cli": "^4.3.2"
+    "hexo-cli": "^4.3.2",
+    "hexo-renderer-pug": "^3.0.0"
   }
 }
