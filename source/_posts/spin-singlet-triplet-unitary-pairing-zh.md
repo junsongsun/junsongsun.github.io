@@ -34,6 +34,7 @@ tags:
 
 考虑具有平移对称性的自旋 $1/2$ 电子超导体系。取 Nambu 基底
 
+<div class="gl-display-math">
 $$
 
 \Psi_{\mathbf k}=
@@ -41,9 +42,12 @@ $$
 c^\dagger_{-\mathbf k\uparrow},c^\dagger_{-\mathbf k\downarrow})^T,
 
 $$
+</div>
+
 
 一种常用的 BdG 哈密顿量写法为
 
+<div class="gl-display-math">
 $$
 
 \mathcal H_{\mathrm{BdG}}(\mathbf k)=
@@ -53,9 +57,12 @@ h(\mathbf k) & \Delta(\mathbf k)\\
 \end{pmatrix}.
 
 $$
+</div>
+
 
 对应的准粒子本征方程为
 
+<div class="gl-display-math">
 $$
 
 \mathcal H_{\mathrm{BdG}}(\mathbf k)
@@ -64,6 +71,8 @@ $$
 \begin{pmatrix}u(\mathbf k)\\v(\mathbf k)\end{pmatrix}.
 
 $$
+</div>
+
 
 其中 $h(\mathbf k)$ 是正常态自旋空间哈密顿量，$\Delta(\mathbf k)$ 是 $2\times2$ 的自旋配对矩阵。不同 Nambu 基底约定可能改变非对角块中转置和共轭转置的具体位置，但不改变下面的物理约束。
 
@@ -71,20 +80,26 @@ $$
 
 Cooper 对由两个费米子组成，交换两个电子的全部量子数后，配对振幅必须变号。因此，在仅显式保留自旋指标的记号中，
 
+<div class="gl-display-math">
 $$
 
 \boxed{\Delta(\mathbf k)=-\Delta^T(-\mathbf k).}
 
 $$
+</div>
+
 
 如果进一步保留轨道指标和 Matsubara 频率，则一般关系为
 
+<div class="gl-display-math">
 $$
 
 \Delta_{\alpha a,\beta b}(\mathbf k,i\omega_n)
 =-\Delta_{\beta b,\alpha a}(-\mathbf k,-i\omega_n).
 
 $$
+</div>
+
 
 这里 $\alpha,\beta$ 是自旋指标，$a,b$ 是轨道或其他内部自由度指标。这是 Cooper 配对必须满足的 Pauli 反对称性。最稳妥的分类方法是从完整配对波函数出发，而不是只看自旋、动量或轨道中的某一个部分。
 
@@ -92,6 +107,7 @@ $$
 
 对于两个自旋 $1/2$ 的电子，自旋总角动量可以为 $S=0$ 或 $S=1$。任意 $2\times2$ 自旋配对矩阵都可以唯一分解为
 
+<div class="gl-display-math">
 $$
 
 \boxed{\Delta(\mathbf k)=
@@ -99,11 +115,14 @@ $$
 \mathbf d(\mathbf k)\cdot\boldsymbol\sigma\right]i\sigma_y.}
 
 $$
+</div>
+
 
 其中 $\psi$ 是单重态分量，$\mathbf d=(d_x,d_y,d_z)$ 是三重态的复矢量序参量。
 
 将其展开成矩阵形式：
 
+<div class="gl-display-math">
 $$
 
 \Delta=
@@ -113,11 +132,14 @@ $$
 \end{pmatrix}.
 
 $$
+</div>
+
 
 ### 2.1 单重态配对：自旋反对称态
 
 单重态的总自旋为 $S=0$，其自旋波函数为
 
+<div class="gl-display-math">
 $$
 
 |0,0\rangle=
@@ -126,15 +148,20 @@ $$
 |\downarrow\uparrow\rangle\right).
 
 $$
+</div>
+
 
 交换两个电子的自旋指标时，单重态波函数变号，因此它是自旋反对称态。对应的配对矩阵为
 
+<div class="gl-display-math">
 $$
 
 \Delta_s(\mathbf k)=\psi(\mathbf k)i\sigma_y
 =\begin{pmatrix}0&\psi\\-\psi&0\end{pmatrix}.
 
 $$
+</div>
+
 
 纯单重态不包含 $\uparrow\uparrow$ 或 $\downarrow\downarrow$ 等自旋配对分量，而是由两个相反自旋组成反对称组合。
 
@@ -142,6 +169,7 @@ $$
 
 三重态的总自旋为 $S=1$，具有三个自旋态：
 
+<div class="gl-display-math">
 $$
 
 \begin{aligned}
@@ -152,6 +180,8 @@ $$
 \end{aligned}
 
 $$
+</div>
+
 
 三重态的自旋波函数在交换两个电子的自旋指标时保持不变。$\mathbf d$ 矢量的三个分量编码三个三重态通道的相对幅度和相位。例如，实数 $d_z$ 对应 $m_S=0$ 的三重态组合，而 $d_x,d_y$ 的特定组合可以给出等自旋配对。
 
@@ -163,12 +193,15 @@ $$
 
 对于自旋空间的配对矩阵，如果满足
 
+<div class="gl-display-math">
 $$
 
 \boxed{\Delta(\mathbf k)\Delta^\dagger(\mathbf k)
 =D(\mathbf k)\sigma_0,\qquad D(\mathbf k)\geq0,}
 
 $$
+</div>
+
 
 则称为幺正配对（unitary pairing）。如果该乘积不正比于单位矩阵，则称为非幺正配对（nonunitary pairing）。在 $D>0$ 的位置，这一条件等价于 $\Delta/\sqrt D$ 是幺正矩阵。注意，幺正性并不要求 $\Delta\Delta^\dagger$ 本身等于单位矩阵，只要求它正比于单位矩阵。
 
@@ -178,20 +211,26 @@ $$
 
 对于纯单重态
 
+<div class="gl-display-math">
 $$
 
 \Delta_s=\psi i\sigma_y,
 
 $$
+</div>
+
 
 直接计算得到
 
+<div class="gl-display-math">
 $$
 
 \Delta_s\Delta_s^\dagger
 =|\psi|^2\sigma_0.
 
 $$
+</div>
+
 
 因此，纯自旋单重态配对必然是幺正配对。这一性质来自单重态配对矩阵的结构，而不是额外施加的条件。
 
@@ -199,14 +238,18 @@ $$
 
 对于纯三重态，
 
+<div class="gl-display-math">
 $$
 
 \Delta_t=(\mathbf d\cdot\boldsymbol\sigma)i\sigma_y.
 
 $$
+</div>
+
 
 利用 Pauli 矩阵恒等式
 
+<div class="gl-display-math">
 $$
 
 (\mathbf a\cdot\boldsymbol\sigma)
@@ -215,9 +258,12 @@ $$
 +i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma,
 
 $$
+</div>
+
 
 可以得到
 
+<div class="gl-display-math">
 $$
 
 \boxed{\Delta_t\Delta_t^\dagger
@@ -225,18 +271,24 @@ $$
 i(\mathbf d\times\mathbf d^*)\cdot\boldsymbol\sigma.}
 
 $$
+</div>
+
 
 定义
 
+<div class="gl-display-math">
 $$
 
 \boxed{\mathbf q(\mathbf k)=
 i\,\mathbf d(\mathbf k)\times\mathbf d^*(\mathbf k).}
 
 $$
+</div>
+
 
 由于 $\mathbf d\times\mathbf d^*$ 是纯虚矢量，$\mathbf q$ 是实矢量。因此，纯三重态的幺正性判据为
 
+<div class="gl-display-math">
 $$
 
 \begin{aligned}
@@ -245,6 +297,8 @@ $$
 \end{aligned}
 
 $$
+</div>
+
 
 换句话说，幺正三重态要求 $\mathbf d$ 与 $\mathbf d^*$ 平行。$\mathbf d$ 是复矢量并不意味着配对一定非幺正；如果各分量只有一个共同的复相位，仍然可以满足 $\mathbf q=0$。
 
@@ -256,32 +310,42 @@ $$
 
 **例二：手性三重态配对。** 考虑
 
+<div class="gl-display-math">
 $$
 
 \mathbf d(\mathbf k)=
 \Delta_0(\sin k_x+i\sin k_y)\,\hat{\mathbf z}.
 
 $$
+</div>
+
 
 尽管标量因子是复数，但 $\mathbf d$ 的方向始终沿着 $\hat{\mathbf z}$，所以 $\mathbf d\times\mathbf d^*=0$。该配对态是幺正的。然而，手性组合通常破坏时间反演对称性。因此
 
+<div class="gl-display-math">
 $$
 
 \text{幺正}\;\not\Rightarrow\;\text{时间反演不变}.
 
 $$
+</div>
+
 
 **例三：真正的非幺正三重态。** 令 $f(\mathbf k)$ 为实的奇函数，并取
 
+<div class="gl-display-math">
 $$
 
 \mathbf d(\mathbf k)=
 \frac{\Delta_0 f(\mathbf k)}{\sqrt2}(1,i,0),
 
 $$
+</div>
+
 
 其中 $\Delta_0$ 为实数。此时
 
+<div class="gl-display-math">
 $$
 
 \Delta_{\uparrow\uparrow}
@@ -290,6 +354,8 @@ $$
 =d_x+i d_y=0.
 
 $$
+</div>
+
 
 也就是说，在这个自旋基底中只有 $\uparrow\uparrow$ 配对通道存在，而没有 $\downarrow\downarrow$ 通道。此时 $\mathbf q\neq0$，配对是非幺正的，具有明显的自旋选择性。
 
@@ -303,14 +369,18 @@ $$
 
 对于一般的混合配对矩阵
 
+<div class="gl-display-math">
 $$
 
 \Delta=(\psi\sigma_0+\mathbf d\cdot\boldsymbol\sigma)i\sigma_y,
 
 $$
+</div>
+
 
 计算得到
 
+<div class="gl-display-math">
 $$
 
 \boxed{
@@ -321,9 +391,12 @@ $$
 }
 
 $$
+</div>
+
 
 因此，混合态的完整幺正条件为
 
+<div class="gl-display-math">
 $$
 
 \boxed{
@@ -332,6 +405,8 @@ $$
 }
 
 $$
+</div>
+
 
 其中前两项描述单重态与三重态之间的干涉，最后一项描述三重态矢量内部的复相位结构。混合态必须使用这个完整条件，不能只检查 $\mathbf d\times\mathbf d^*=0$。
 
@@ -341,27 +416,36 @@ $$
 
 宇称（parity）与自旋交换对称性不同。在具有空间反演对称性的晶体中，可以考察配对态在空间反演操作下如何变化。动量空间中的反演对应
 
+<div class="gl-display-math">
 $$
 
 \mathbf k\longrightarrow-\mathbf k.
 
 $$
+</div>
+
 
 对于反演在轨道基底上作用平凡的单轨道模型，偶宇称配对满足
 
+<div class="gl-display-math">
 $$
 
 \Delta(-\mathbf k)=+\Delta(\mathbf k),
 
 $$
+</div>
+
 
 奇宇称配对满足
 
+<div class="gl-display-math">
 $$
 
 \Delta(-\mathbf k)=-\Delta(\mathbf k).
 
 $$
+</div>
+
 
 在具有反演对称性的晶体中，偶宇称和奇宇称也常分别记作 gerade（g）和 ungerade（u）。
 
@@ -371,34 +455,44 @@ $$
 
 先考虑最常见的情形：单轨道、偶频配对。此时 Pauli 反对称性约束为
 
+<div class="gl-display-math">
 $$
 
 \Delta(\mathbf k)=-\Delta^T(-\mathbf k).
 
 $$
+</div>
+
 
 单重态矩阵 $i\sigma_y$ 是反对称矩阵，因此其动量系数必须满足
 
+<div class="gl-display-math">
 $$
 
 \psi(-\mathbf k)=+\psi(\mathbf k).
 
 $$
+</div>
+
 
 也就是说，单重态配对函数是偶函数，对应偶宇称。
 
 三重态矩阵 $\sigma_i i\sigma_y$ 是对称矩阵，因此其动量系数必须满足
 
+<div class="gl-display-math">
 $$
 
 \mathbf d(-\mathbf k)=-\mathbf d(\mathbf k).
 
 $$
+</div>
+
 
 也就是说，三重态配对函数是奇函数，对应奇宇称。
 
 因此，在单轨道、偶频这一常见条件下，
 
+<div class="gl-display-math">
 $$
 
 \boxed{
@@ -409,6 +503,8 @@ $$
 \end{array}}
 
 $$
+</div>
+
 
 这就是常见的“单重态—偶宇称、三重态—奇宇称”对应关系。但它来自 Pauli 原理与单轨道、偶频等假设的共同作用，并不是无条件成立的恒等关系。
 
@@ -428,6 +524,7 @@ Pauli 反对称性约束涉及自旋、动量、轨道和频率的全部交换�
 
 奇频配对则提供了另一种可能性。对于单轨道体系，若三重态配对在频率交换下是奇函数，其动量部分可以是偶函数；若单重态配对为奇频，其动量部分则可以是奇函数。因此，可以将总的 Pauli 约束概括为
 
+<div class="gl-display-math">
 $$
 
 (\text{自旋交换})\times
@@ -436,6 +533,8 @@ $$
 (\text{频率宇称})=-1.
 
 $$
+</div>
+
 
 每一个因子在相应自由度对交换为对称时取 $+1$，反对称时取 $-1$。所有部分的乘积必须为 $-1$。
 
@@ -474,15 +573,19 @@ $$
 
 对于纯三重态，
 
+<div class="gl-display-math">
 $$
 
 \Delta\Delta^\dagger=
 |\mathbf d|^2\sigma_0+\mathbf q\cdot\boldsymbol\sigma.
 
 $$
+</div>
+
 
 由于 $\mathbf q\cdot\boldsymbol\sigma$ 的两个本征值是 $\pm|\mathbf q|$，正能分支为
 
+<div class="gl-display-math">
 $$
 
 \boxed{
@@ -492,6 +595,8 @@ E_\pm(\mathbf k)=
 }
 
 $$
+</div>
+
 
 当配对是幺正的，$\mathbf q=0$，在这个自旋无关的正常态极限下两个配对本征通道具有相同的能隙。当配对是非幺正的，两个分支通常不同，反映出配对对不同自旋本征通道的作用强度不等。
 
