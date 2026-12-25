@@ -1,5 +1,6 @@
 const Hexo = require('hexo');
-const Theme = require('hexo/lib/theme');
+const hexoEntry = require.resolve('hexo');
+const Theme = require(require('path').resolve(require('path').dirname(hexoEntry), '../theme'));
 const path = require('path');
 const fs = require('fs');
 
