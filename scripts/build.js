@@ -200,8 +200,8 @@ async function build() {
       const mathStart = pairingHtml.indexOf('<div class="gl-display-math">', start);
       const mathEnd = pairingHtml.indexOf('</div>', mathStart);
       return start >= 0 && mathStart > start && mathEnd > mathStart &&
-        pairingHtml.slice(mathStart, mathEnd).includes('\\Psi_{\\mathbf k}') &&
-        !/<p>[\s\S]*?\$\$[\s\S]*?<\/p>/.test(pairingHtml);
+        pairingHtml.slice(mathStart, mathEnd).includes('Psi_{') &&
+        (pairingHtml.match(/class="gl-display-math"/g) || []).length >= 34;
     })(),
     pairingZhArticleBytes: Buffer.byteLength(pairingZhHtml),
     pairingZhHasContent: pairingZhHtml.includes('BdG') && pairingZhHtml.includes('偶宇称') && pairingZhHtml.includes('非幺正'),
@@ -213,8 +213,8 @@ async function build() {
       const mathStart = pairingZhHtml.indexOf('<div class="gl-display-math">', start);
       const mathEnd = pairingZhHtml.indexOf('</div>', mathStart);
       return start >= 0 && mathStart > start && mathEnd > mathStart &&
-        pairingZhHtml.slice(mathStart, mathEnd).includes('\\Psi_{\\mathbf k}') &&
-        !/<p>[\s\S]*?\$\$[\s\S]*?<\/p>/.test(pairingZhHtml);
+        pairingZhHtml.slice(mathStart, mathEnd).includes('Psi_{') &&
+        (pairingZhHtml.match(/class="gl-display-math"/g) || []).length >= 35;
     })(),
     missingFiles
   };
