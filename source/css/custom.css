@@ -496,3 +496,17 @@ body.home-landing .home-about {
     text-align: left;
   }
 }
+
+
+.topic-note-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.1rem;
+  margin-top: .8rem;
+}
+.topic-note-links a {
+  display: inline-block;
+  color: #416da9 !important;
+  font-size: .8rem;
+  font-weight: 700;
+}
