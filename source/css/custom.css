@@ -167,3 +167,137 @@ body:has(.research-home) #article-container { padding: 0; }
 @media (max-width: 768px) {
   body:has(.research-home) #content-inner { padding: 1rem; }
 }
+
+
+/* Refined academic landing page */
+body:has(.research-home) {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(218,229,244,.34), transparent 30%),
+    #f7f9fc;
+}
+body:has(.research-home) #content-inner {
+  max-width: 1320px !important;
+  padding: 2.4rem 2.2rem 4.5rem !important;
+}
+body:has(.research-home) #recent-posts > .recent-post-item:has(.research-home) {
+  overflow: visible !important;
+}
+.research-home { max-width: 1180px; }
+.research-hero-v2 {
+  min-height: 535px;
+  margin: .3rem 0 5.2rem;
+  border-radius: 24px;
+  border-color: rgba(150,180,218,.22);
+  box-shadow: 0 28px 70px rgba(18,35,58,.16);
+}
+.research-hero-v2:after {
+  content: "";
+  position: absolute;
+  width: 420px; height: 420px;
+  right: 3%; top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(180,207,240,.10);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(180,207,240,.025), 0 0 0 68px rgba(180,207,240,.02);
+  pointer-events: none;
+}
+.research-hero-v2 h1 { max-width: 720px; }
+.research-hero-v2 .hero-lead { font-size: 1.04rem; }
+.research-home .section-kicker { color: #6684ad; }
+.research-home .section-heading { padding-bottom: .9rem; border-bottom: 1px solid #e4eaf2; }
+.research-home .section-heading h2 { font-size: clamp(1.7rem,3vw,2.15rem); }
+.research-home .research-card {
+  min-height: 230px;
+  border: 1px solid #e3e9f1;
+  box-shadow: 0 8px 26px rgba(31,51,79,.035);
+}
+.research-home .research-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(31,51,79,.09);
+}
+.research-home .research-card h3 { letter-spacing: -.025em; }
+.home-knowledge {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #dce5f0;
+  box-shadow: 0 16px 42px rgba(31,51,79,.055);
+}
+.home-knowledge:before {
+  content: "QG";
+  position: absolute;
+  right: 2%; bottom: -28%;
+  color: rgba(65,109,169,.045);
+  font: 500 13rem/1 Georgia,serif;
+  pointer-events: none;
+}
+.knowledge-copy,.knowledge-features { position: relative; z-index: 1; }
+.latest-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+.latest-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 1.55rem 1.65rem;
+  border: 1px solid #e1e8f1;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#fff,#f9fbfe);
+  box-shadow: 0 8px 24px rgba(31,51,79,.035);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.latest-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9cbe1;
+  box-shadow: 0 16px 34px rgba(31,51,79,.085);
+}
+.latest-type {
+  color: #7890b1;
+  font-size: .62rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+}
+.latest-card h3 {
+  margin: .9rem 0 .55rem;
+  color: #1d2e46;
+  font-size: 1.17rem;
+  letter-spacing: -.025em;
+}
+.latest-card p {
+  color: #718096;
+  font-size: .85rem;
+  line-height: 1.8;
+  margin: 0 0 1.2rem;
+}
+.latest-more {
+  margin-top: auto;
+  color: #416da9;
+  font-size: .77rem;
+  font-weight: 750;
+}
+.latest-more b { margin-left: .3rem; }
+.home-about {
+  margin-top: 1rem;
+  padding: 2rem 1.8rem;
+  border: 1px solid #e3eaf2;
+  border-radius: 14px;
+  background: rgba(255,255,255,.72);
+}
+@media (max-width: 850px) {
+  body:has(.research-home) #content-inner { padding: 1.4rem 1.2rem 3rem !important; }
+  .research-hero-v2 { min-height: 490px; }
+  .research-hero-v2:after { width: 300px; height: 300px; right: -5%; }
+  .latest-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  body:has(.research-home) #content-inner { padding: .9rem .85rem 2.5rem !important; }
+  .research-hero-v2 { min-height: 470px; margin-bottom: 3.5rem; border-radius: 17px; }
+  .research-hero-v2:after { width: 220px; height: 220px; right: -20%; top: 62%; }
+  .research-home .section-heading { display: block; }
+  .research-home .section-heading > a { display: inline-block; margin-top: .7rem; }
+  .research-home .research-card { padding: 1.35rem; }
+  .latest-card { min-height: 190px; padding: 1.3rem; }
+  .home-about { padding: 1.4rem 1.2rem; }
+}
