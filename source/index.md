@@ -59,6 +59,12 @@ description: A research homepage on quantum geometry, superconductivity, non-Her
         <p>Biorthogonal states, the skin effect, generalized Brillouin zones, and non-Bloch geometry.</p>
         <span class="latest-more">Read the note <b>↗</b></span>
       </a>
+      <a class="latest-card" href="/2026/12/25/ginzburg-landau-theory-practical-guide/">
+        <span class="latest-type">SUPERCONDUCTIVITY · THEORY & PRACTICE</span>
+        <h3>Ginzburg–Landau Theory: From Fundamentals to Practical Research</h3>
+        <p>Constructing GL functionals, deriving coefficients, analyzing competing orders, and solving real research problems.</p>
+        <span class="latest-more">Read the guide <b>↗</b></span>
+      </a>
     </div>
   </section>
 
