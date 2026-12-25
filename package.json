@@ -4,7 +4,7 @@
   "private": true,
   "description": "Personal research knowledge base and physics notes",
   "scripts": {
-    "build": "node -e \"const Hexo=require('hexo');const hexo=new Hexo(process.cwd(),{});hexo.init().then(()=>Promise.all(['hexo-renderer-marked','hexo-renderer-pug','hexo-renderer-stylus'].map(name=>hexo.loadPlugin(require.resolve(name)))).then(()=>hexo.load())).then(()=>{hexo.config.theme='butterfly';console.log('THEME_FORCED',hexo.config.theme);return hexo.call('generate')}).then(()=>hexo.exit()).catch(err=>{console.error(err);process.exit(1)})\"",
+    "build": "node -e \"const Hexo=require('hexo');const hexo=new Hexo(process.cwd(),{});hexo.init().then(()=>{hexo.config.theme='butterfly';return Promise.all(['hexo-renderer-marked','hexo-renderer-pug','hexo-renderer-stylus'].map(name=>hexo.loadPlugin(require.resolve(name))))}).then(()=>hexo.load()).then(()=>{console.log('THEME_ACTIVE',hexo.config.theme,Object.keys(hexo.theme.views||{}));return hexo.call('generate')}).then(()=>hexo.exit()).catch(err=>{console.error(err);process.exit(1)})\"",
     "clean": "hexo clean",
     "server": "hexo server"
   },
