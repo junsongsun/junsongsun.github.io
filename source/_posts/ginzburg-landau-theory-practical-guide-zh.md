@@ -343,9 +343,9 @@ $$
 \beta_\psi & \gamma\\
 \gamma & \beta_\phi
 \end{pmatrix}
-\begin{pmatrix}x\\y\end{pmatrix}
+\begin{pmatrix}x\\ y\end{pmatrix}
 =-
-\begin{pmatrix}\alpha_\psi\\\alpha_\phi\end{pmatrix}.
+\begin{pmatrix}\alpha_\psi\\ \alpha_\phi\end{pmatrix}.
 $$
 
 矩阵行列式
