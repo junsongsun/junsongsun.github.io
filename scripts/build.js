@@ -69,11 +69,12 @@ async function build() {
   ];
   const missingFiles = requiredFiles.filter(file => !fs.existsSync(path.join(publicDir, file)));
   const postHtml = fs.readFileSync(path.join(publicDir, requiredFiles[2]), 'utf8');
+  const lowerHtml = html.toLowerCase();
 
   const checks = {
     homepageBytes: Buffer.byteLength(html),
-    hasHtmlDocument: /<html[\\s>]/i.test(html) && /<\\/html>/i.test(html),
-    hasBody: /<body[\\s>]/i.test(html) && /<\\/body>/i.test(html),
+    hasHtmlDocument: lowerHtml.includes('<html') && lowerHtml.includes('</html>'),
+    hasBody: lowerHtml.includes('<body') && lowerHtml.includes('</body>'),
     hasButterflyStylesheet: html.includes('css/index.css'),
     hasResearchPostOnHome: html.includes('A Roadmap to Quantum Geometry'),
     articleBytes: Buffer.byteLength(postHtml),
