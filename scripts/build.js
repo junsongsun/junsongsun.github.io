@@ -105,6 +105,15 @@ async function build() {
       throw new Error('Missing GL language page: ' + relativeFile);
     }
     let articleHtml = fs.readFileSync(articlePath, 'utf8');
+
+    // Marked emits display equations as paragraph text separated by <br>.
+    // Normalize each block into one plain-text container so MathJax can parse
+    // the complete TeX expression rather than encountering HTML break nodes.
+    articleHtml = articleHtml.replace(/<p>\\s*\\$\\$([\\s\\S]*?)\\$\\$\\s*<\\/p>/gi, (_match, equation) => {
+      const tex = equation.replace(/<br\\s*\\/?>/gi, '\\n');
+      return '<div class="gl-display-math">$' + tex + '$</div>';
+    });
+
     const headEnd = articleHtml.indexOf('</head>');
     if (headEnd < 0) throw new Error('Missing head element in ' + relativeFile);
 
@@ -154,11 +163,13 @@ async function build() {
     glArticleHasContent: glHtml.includes('Ginzburg') && glHtml.includes('microscopic') && glHtml.includes('pair susceptibility'),
     glArticleHasPracticalWorkflow: glHtml.includes('Turning a research question into a GL calculation'),
     glHasMathJaxInHead: glHead.includes('MathJax-script') && glHead.includes('mathjax@3.2.2'),
-    glHasDisplayMathDelimiters: glHtml.includes('$$'),
+    glHasDisplayMathDelimiters: glHtml.includes('$'),
+    glHasNormalizedDisplayMath: glHtml.includes('gl-display-math') && !glHtml.includes('$<br>'),
     glZhArticleBytes: Buffer.byteLength(glZhHtml),
     glZhHasContent: glZhHtml.includes('Ginzburg') && glZhHtml.includes('配对易感率') && glZhHtml.includes('实际科研'),
     glZhHasMathJaxInHead: glZhHead.includes('MathJax-script') && glZhHead.includes('mathjax@3.2.2'),
-    glZhHasDisplayMathDelimiters: glZhHtml.includes('$$'),
+    glZhHasDisplayMathDelimiters: glZhHtml.includes('$'),
+    glZhHasNormalizedDisplayMath: glZhHtml.includes('gl-display-math') && !glZhHtml.includes('$<br>'),
     glZhHasLanguageSwitch: glZhHtml.includes('/2026/12/25/ginzburg-landau-theory-practical-guide/'),
     glEnHasLanguageSwitch: glHtml.includes('/zh/ginzburg-landau-theory/'),
     missingFiles
@@ -184,10 +195,12 @@ async function build() {
     !checks.glArticleHasPracticalWorkflow ||
     !checks.glHasMathJaxInHead ||
     !checks.glHasDisplayMathDelimiters ||
+    !checks.glHasNormalizedDisplayMath ||
     checks.glZhArticleBytes < 10000 ||
     !checks.glZhHasContent ||
     !checks.glZhHasMathJaxInHead ||
     !checks.glZhHasDisplayMathDelimiters ||
+    !checks.glZhHasNormalizedDisplayMath ||
     !checks.glZhHasLanguageSwitch ||
     !checks.glEnHasLanguageSwitch ||
     missingFiles.length
