@@ -192,7 +192,12 @@ async function build() {
     glEnHasLanguageSwitch: glHtml.includes('/zh/ginzburg-landau-theory/'),
     pairingArticleBytes: Buffer.byteLength(pairingHtml),
     pairingArticleHasBdG: pairingHtml.includes('BdG') && pairingHtml.includes('unitary') && pairingHtml.includes('parity'),
-    pairingArticleHasNormalizedDisplayMath: (pairingHtml.match(/class="gl-display-math"/g) || []).length >= 8,
+    pairingArticleHasNormalizedDisplayMath: (() => {
+      const blocks = [...pairingHtml.matchAll(/<div class="gl-display-math">([\s\S]*?)<\/div>/g)];
+      return blocks.length === 34 && blocks.every((match) =>
+        match[1].trim().startsWith('$') && match[1].trim().endsWith('$') &&
+        !/<\/?p\b|<br\b/i.test(match[1]));
+    })(),
     pairingArticleHasMathJax: pairingHead.includes('MathJax-script') && pairingHead.includes('mathjax@3.2.2'),
     pairingArticleHasLanguageSwitch: pairingHtml.includes('/zh/spin-singlet-triplet-unitary-pairing/'),
     pairingArticleHasNambuDisplayMath: (() => {
@@ -205,7 +210,12 @@ async function build() {
     })(),
     pairingZhArticleBytes: Buffer.byteLength(pairingZhHtml),
     pairingZhHasContent: pairingZhHtml.includes('BdG') && pairingZhHtml.includes('偶宇称') && pairingZhHtml.includes('非幺正'),
-    pairingZhHasNormalizedDisplayMath: (pairingZhHtml.match(/class="gl-display-math"/g) || []).length >= 8,
+    pairingZhHasNormalizedDisplayMath: (() => {
+      const blocks = [...pairingZhHtml.matchAll(/<div class="gl-display-math">([\s\S]*?)<\/div>/g)];
+      return blocks.length === 35 && blocks.every((match) =>
+        match[1].trim().startsWith('$') && match[1].trim().endsWith('$') &&
+        !/<\/?p\b|<br\b/i.test(match[1]));
+    })(),
     pairingZhHasMathJax: pairingZhHead.includes('MathJax-script') && pairingZhHead.includes('mathjax@3.2.2'),
     pairingZhHasLanguageSwitch: pairingZhHtml.includes('/2026/12/25/spin-singlet-triplet-unitary-pairing/'),
     pairingZhHasNambuDisplayMath: (() => {
