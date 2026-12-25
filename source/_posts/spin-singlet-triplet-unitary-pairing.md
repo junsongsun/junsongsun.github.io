@@ -32,11 +32,15 @@ This note follows the BdG-based discussion in [“From the BdG equation to singl
 ## 1. Pairing matrix and the BdG equation
 
 Consider a translationally invariant spinful superconductor. In the Nambu basis
+
 $
+
 \Psi_{\mathbf k}=
 (c_{\mathbf k\uparrow},c_{\mathbf k\downarrow},
 c^\dagger_{-\mathbf k\uparrow},c^\dagger_{-\mathbf k\downarrow})^T,
+
 $
+
 a common convention for the BdG Hamiltonian is
 
 $$
