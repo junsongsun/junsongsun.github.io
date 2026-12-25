@@ -295,7 +295,7 @@ For fixed \(S\), the last invariant satisfies
 
 The sign and magnitude of the quartic coefficients therefore select the state *inside* a degenerate order-parameter space. The linearized instability alone cannot distinguish these states because the quadratic term is identical for all directions when the transition is degenerate.
 
-The example is schematic: the exact basis functions and invariant set depend on the crystal point group and the representation being considered.
+For this quartic form to be bounded from below, one needs \(\beta_1>0\) when \(\beta_2\geq0\), and \(\beta_1+\beta_2>0\) when \(\beta_2<0\). The example is schematic: the exact basis functions and invariant set depend on the crystal point group and the representation being considered.
 
 ### 3.3 Relative phases and collective modes
 
@@ -489,6 +489,16 @@ For a microscopic lattice or continuum model:
 8. Check that the fitted functional reproduces independently computed minima and condensation energies.
 
 A robust fit should use several amplitudes and phases, not only a single ray in order-parameter space. For a two-component field, sample configurations such as \((\eta,0)\), \((0,\eta)\), \((\eta,\eta)\), and \((\eta,i\eta)\). These configurations distinguish amplitude couplings from relative-phase couplings.
+
+For example, write a two-component fit as
+
+\[
+f=\alpha_1x+\alpha_2y+\frac{\beta_1}{2}x^2
++\frac{\beta_2}{2}y^2+\beta_{12}xy
++2\gamma xy\cos(2\theta),
+\]
+
+where \(x=|\eta_1|^2\), \(y=|\eta_2|^2\), and \(\theta=\arg\eta_2-\arg\eta_1\). For equal magnitudes, the real configuration \(\theta=0\) and the chiral configuration \(\theta=\pi/2\) give opposite signs for the phase-sensitive contribution. Their energy difference isolates \(\gamma\), while comparisons with the single-component configurations determine the self- and amplitude cross-couplings. This is a useful way to design numerical trial states so that each independent GL coefficient is identifiable.
 
 ## 7. GL theory for multiband and Kramers-degenerate systems
 
