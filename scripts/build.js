@@ -92,7 +92,9 @@ async function build() {
   // articles therefore use $...$ and $$...$$ delimiters, typeset by MathJax.
   const glArticleFiles = [
     '2026/12/25/ginzburg-landau-theory-practical-guide/index.html',
-    'zh/ginzburg-landau-theory/index.html'
+    'zh/ginzburg-landau-theory/index.html',
+    '2026/12/25/spin-singlet-triplet-unitary-pairing/index.html',
+    'zh/spin-singlet-triplet-unitary-pairing/index.html'
   ];
   const articleCssHref = '/css/custom.css?v=20261225-8';
   const mathJaxConfig =
@@ -146,14 +148,20 @@ async function build() {
     '2026/12/25/non-hermitian-physics-roadmap/index.html',
     '2026/12/25/ginzburg-landau-theory-practical-guide/index.html',
     'zh/ginzburg-landau-theory/index.html',
+    '2026/12/25/spin-singlet-triplet-unitary-pairing/index.html',
+    'zh/spin-singlet-triplet-unitary-pairing/index.html',
     'about/index.html'
   ];
   const missingFiles = requiredFiles.filter(file => !fs.existsSync(path.join(publicDir, file)));
   const postHtml = fs.readFileSync(path.join(publicDir, requiredFiles[2]), 'utf8');
   const glHtml = fs.readFileSync(path.join(publicDir, requiredFiles[4]), 'utf8');
   const glZhHtml = fs.readFileSync(path.join(publicDir, requiredFiles[5]), 'utf8');
+  const pairingHtml = fs.readFileSync(path.join(publicDir, requiredFiles[6]), 'utf8');
+  const pairingZhHtml = fs.readFileSync(path.join(publicDir, requiredFiles[7]), 'utf8');
   const glHead = glHtml.slice(0, glHtml.indexOf('</head>'));
   const glZhHead = glZhHtml.slice(0, glZhHtml.indexOf('</head>'));
+  const pairingHead = pairingHtml.slice(0, pairingHtml.indexOf('</head>'));
+  const pairingZhHead = pairingZhHtml.slice(0, pairingZhHtml.indexOf('</head>'));
   const lowerHtml = html.toLowerCase();
 
   const checks = {
@@ -183,6 +191,16 @@ async function build() {
     glZhHasNormalizedDisplayMath: glZhHtml.includes('gl-display-math') && !glZhHtml.includes('$<br>'),
     glZhHasLanguageSwitch: glZhHtml.includes('/2026/12/25/ginzburg-landau-theory-practical-guide/'),
     glEnHasLanguageSwitch: glHtml.includes('/zh/ginzburg-landau-theory/'),
+    pairingArticleBytes: Buffer.byteLength(pairingHtml),
+    pairingArticleHasBdG: pairingHtml.includes('BdG') && pairingHtml.includes('unitary') && pairingHtml.includes('parity'),
+    pairingArticleHasNormalizedDisplayMath: pairingHtml.includes('gl-display-math') && !pairingHtml.includes('$<br>'),
+    pairingArticleHasMathJax: pairingHead.includes('MathJax-script') && pairingHead.includes('mathjax@3.2.2'),
+    pairingArticleHasLanguageSwitch: pairingHtml.includes('/zh/spin-singlet-triplet-unitary-pairing/'),
+    pairingZhArticleBytes: Buffer.byteLength(pairingZhHtml),
+    pairingZhHasContent: pairingZhHtml.includes('BdG') && pairingZhHtml.includes('偶宇称') && pairingZhHtml.includes('非幺正'),
+    pairingZhHasNormalizedDisplayMath: pairingZhHtml.includes('gl-display-math') && !pairingZhHtml.includes('$<br>'),
+    pairingZhHasMathJax: pairingZhHead.includes('MathJax-script') && pairingZhHead.includes('mathjax@3.2.2'),
+    pairingZhHasLanguageSwitch: pairingZhHtml.includes('/2026/12/25/spin-singlet-triplet-unitary-pairing/'),
     missingFiles
   };
   console.log('SITE_CHECK', JSON.stringify(checks));
@@ -214,6 +232,16 @@ async function build() {
     !checks.glZhHasNormalizedDisplayMath ||
     !checks.glZhHasLanguageSwitch ||
     !checks.glEnHasLanguageSwitch ||
+    checks.pairingArticleBytes < 10000 ||
+    !checks.pairingArticleHasBdG ||
+    !checks.pairingArticleHasNormalizedDisplayMath ||
+    !checks.pairingArticleHasMathJax ||
+    !checks.pairingArticleHasLanguageSwitch ||
+    checks.pairingZhArticleBytes < 10000 ||
+    !checks.pairingZhHasContent ||
+    !checks.pairingZhHasNormalizedDisplayMath ||
+    !checks.pairingZhHasMathJax ||
+    !checks.pairingZhHasLanguageSwitch ||
     missingFiles.length
   ) {
     throw new Error('Generated site failed structural/content validation; refusing to deploy.');
