@@ -74,19 +74,17 @@ async function build() {
   let html = fs.readFileSync(indexPath, 'utf8');
 
   // Inject the landing-page stylesheet at the final HTML stage.
-  // Markdown body content is not a reliable place for <link> or <script> tags,
-  // and Butterfly's theme injection is not consistently emitted by this build.
+  // Markdown body content is not a reliable place for <link> or <script> tags.
   const homepageCssHref = '/css/custom.css?v=20261225-7';
   const homepageCssTag = '<link rel="stylesheet" href="' + homepageCssHref + '">';
   if (!html.includes(homepageCssHref)) {
-    html = html.replace('</head>', homepageCssTag + '\\n</head>');
+    html = html.replace('</head>', homepageCssTag + '\n</head>');
   }
 
-  // Add a deterministic body class so homepage-only CSS does not depend on
-  // :has() support, script timing, or Butterfly's internal page wrappers.
+  // Use a deterministic body class instead of runtime DOM detection.
   html = html.replace(/<body([^>]*)>/i, (match, attributes) => {
-    if (/\\bclass=["'][^"']*home-landing/.test(attributes)) return match;
-    const classMatch = attributes.match(/\\bclass=["']([^"']*)["']/);
+    if (/\bclass=["'][^"']*home-landing/.test(attributes)) return match;
+    const classMatch = attributes.match(/\bclass=["']([^"']*)["']/);
     if (classMatch) {
       const nextClass = classMatch[1] + ' home-landing';
       return '<body' + attributes.replace(classMatch[0], 'class="' + nextClass + '">') + '>';
