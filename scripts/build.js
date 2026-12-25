@@ -94,6 +94,379 @@ async function build() {
 
   fs.writeFileSync(indexPath, html, 'utf8');
 
+  // Load MathJax and the shared article stylesheet on both language versions
+  // of the GL guide. The Markdown renderer preserves dollar delimiters, while
+  // MathJax performs browser-side TeX typesetting.
+  const glArticleFiles = [
+    '2026/12/25/ginzburg-landau-theory-practical-guide/index.html',
+    'zh/ginzburg-landau-theory/index.html'
+  ];
+  const articleCssHref = '/css/custom.css?v=20261225-8';
+  const mathJaxConfig = `<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['
+    'css/index.css',
+    'js/main.js',
+    '2026/12/25/quantum-geometry-roadmap/index.html',
+    '2026/12/25/non-hermitian-physics-roadmap/index.html',
+    '2026/12/25/ginzburg-landau-theory-practical-guide/index.html',
+    'zh/ginzburg-landau-theory/index.html',
+    'about/index.html'
+  ];
+  const missingFiles = requiredFiles.filter(file => !fs.existsSync(path.join(publicDir, file)));
+  const postHtml = fs.readFileSync(path.join(publicDir, requiredFiles[2]), 'utf8');
+  const glHtml = fs.readFileSync(path.join(publicDir, requiredFiles[4]), 'utf8');
+  const glZhHtml = fs.readFileSync(path.join(publicDir, requiredFiles[5]), 'utf8');
+  const glHead = glHtml.slice(0, glHtml.indexOf('</head>'));
+  const glZhHead = glZhHtml.slice(0, glZhHtml.indexOf('</head>'));
+  const lowerHtml = html.toLowerCase();
+
+  const checks = {
+    homepageBytes: Buffer.byteLength(html),
+    hasHtmlDocument: lowerHtml.includes('<html') && lowerHtml.includes('</html>'),
+    hasBody: lowerHtml.includes('<body') && lowerHtml.includes('</body>'),
+    hasButterflyStylesheet: html.includes('css/index.css'),
+    hasCustomHomepageStylesheetInHead: html.slice(0, html.indexOf('</head>')).includes(homepageCssHref),
+    hasHomepageBodyClass: /<body[^>]*class=["'][^"']*home-landing/.test(html),
+    hasResearchHero: html.includes('research-hero-v2'),
+    hasResearchTopicCards: html.includes('research-card'),
+    hasKnowledgeSection: html.includes('home-knowledge'),
+    hasLatestNoteCards: html.includes('latest-card'),
+    hasResearchPostOnHome: html.includes('A Roadmap to Quantum Geometry'),
+    articleBytes: Buffer.byteLength(postHtml),
+    articleHasContent: postHtml.includes('Quantum geometry describes how quantum states change'),
+    glArticleBytes: Buffer.byteLength(glHtml),
+    glArticleHasContent: glHtml.includes('Ginzburg') && glHtml.includes('microscopic') && glHtml.includes('pair susceptibility'),
+    glArticleHasPracticalWorkflow: glHtml.includes('Turning a research question into a GL calculation'),
+    glHasMathJaxInHead: glHead.includes('MathJax-script') && glHead.includes('mathjax@3.2.2'),
+    glHasDollarMathDelimiters: glHtml.includes('$') && glHtml.includes('$\\\\psi
+  };
+  console.log('SITE_CHECK', JSON.stringify(checks));
+
+  if (
+    checks.homepageBytes < 5000 ||
+    !checks.hasHtmlDocument ||
+    !checks.hasBody ||
+    !checks.hasButterflyStylesheet ||
+    !checks.hasCustomHomepageStylesheetInHead ||
+    !checks.hasHomepageBodyClass ||
+    !checks.hasResearchHero ||
+    !checks.hasResearchTopicCards ||
+    !checks.hasKnowledgeSection ||
+    !checks.hasLatestNoteCards ||
+    !checks.hasResearchPostOnHome ||
+    checks.articleBytes < 3000 ||
+    !checks.articleHasContent ||
+    checks.glArticleBytes < 10000 ||
+    !checks.glArticleHasContent ||
+    !checks.glArticleHasPracticalWorkflow ||
+    !checks.glHasMathJaxInHead ||
+    !checks.glHasDollarMathDelimiters ||
+    checks.glZhArticleBytes < 10000 ||
+    !checks.glZhHasContent ||
+    !checks.glZhHasMathJaxInHead ||
+    !checks.glZhHasLanguageSwitch ||
+    missingFiles.length
+  ) {
+    throw new Error('Generated site failed structural/content validation; refusing to deploy.');
+  }
+
+  await hexo.exit();
+}
+
+build().catch(async error => {
+  console.error(error);
+  try { await hexo.exit(); } catch (_) {}
+  process.exit(1);
+});
+, '
+    'css/index.css',
+    'js/main.js',
+    '2026/12/25/quantum-geometry-roadmap/index.html',
+    '2026/12/25/non-hermitian-physics-roadmap/index.html',
+    '2026/12/25/ginzburg-landau-theory-practical-guide/index.html',
+    'about/index.html'
+  ];
+  const missingFiles = requiredFiles.filter(file => !fs.existsSync(path.join(publicDir, file)));
+  const postHtml = fs.readFileSync(path.join(publicDir, requiredFiles[2]), 'utf8');
+  const glHtml = fs.readFileSync(path.join(publicDir, requiredFiles[4]), 'utf8');
+  const lowerHtml = html.toLowerCase();
+
+  const checks = {
+    homepageBytes: Buffer.byteLength(html),
+    hasHtmlDocument: lowerHtml.includes('<html') && lowerHtml.includes('</html>'),
+    hasBody: lowerHtml.includes('<body') && lowerHtml.includes('</body>'),
+    hasButterflyStylesheet: html.includes('css/index.css'),
+    hasCustomHomepageStylesheetInHead: html.slice(0, html.indexOf('</head>')).includes(homepageCssHref),
+    hasHomepageBodyClass: /<body[^>]*class=["'][^"']*home-landing/.test(html),
+    hasResearchHero: html.includes('research-hero-v2'),
+    hasResearchTopicCards: html.includes('research-card'),
+    hasKnowledgeSection: html.includes('home-knowledge'),
+    hasLatestNoteCards: html.includes('latest-card'),
+    hasResearchPostOnHome: html.includes('A Roadmap to Quantum Geometry'),
+    articleBytes: Buffer.byteLength(postHtml),
+    articleHasContent: postHtml.includes('Quantum geometry describes how quantum states change'),
+    glArticleBytes: Buffer.byteLength(glHtml),
+    glArticleHasContent: glHtml.includes('Ginzburg') && glHtml.includes('microscopic') && glHtml.includes('pair susceptibility'),
+    glArticleHasPracticalWorkflow: glHtml.includes('Turning a research question into a GL calculation'),
+    missingFiles
+  };
+  console.log('SITE_CHECK', JSON.stringify(checks));
+
+  if (
+    checks.homepageBytes < 5000 ||
+    !checks.hasHtmlDocument ||
+    !checks.hasBody ||
+    !checks.hasButterflyStylesheet ||
+    !checks.hasCustomHomepageStylesheetInHead ||
+    !checks.hasHomepageBodyClass ||
+    !checks.hasResearchHero ||
+    !checks.hasResearchTopicCards ||
+    !checks.hasKnowledgeSection ||
+    !checks.hasLatestNoteCards ||
+    !checks.hasResearchPostOnHome ||
+    checks.articleBytes < 3000 ||
+    !checks.articleHasContent ||
+    checks.glArticleBytes < 10000 ||
+    !checks.glArticleHasContent ||
+    !checks.glArticleHasPracticalWorkflow ||
+    missingFiles.length
+  ) {
+    throw new Error('Generated site failed structural/content validation; refusing to deploy.');
+  }
+
+  await hexo.exit();
+}
+
+build().catch(async error => {
+  console.error(error);
+  try { await hexo.exit(); } catch (_) {}
+  process.exit(1);
+});
+]],
+    displayMath: [['$', '$']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>`;
+  for (const relativeFile of glArticleFiles) {
+    const articlePath = path.join(publicDir, relativeFile);
+    if (!fs.existsSync(articlePath)) {
+      throw new Error('Missing GL language page: ' + relativeFile);
+    }
+    let articleHtml = fs.readFileSync(articlePath, 'utf8');
+    const headEnd = articleHtml.indexOf('</head>');
+    if (headEnd < 0) throw new Error('Missing head element in ' + relativeFile);
+    const additions = [
+      articleHtml.includes(articleCssHref) ? '' : '<link rel="stylesheet" href="' + articleCssHref + '">',
+      articleHtml.includes('MathJax-script') ? '' : mathJaxConfig
+    ].filter(Boolean).join('\\n');
+    if (additions) {
+      articleHtml = articleHtml.slice(0, headEnd) + additions + '\\n' + articleHtml.slice(headEnd);
+      fs.writeFileSync(articlePath, articleHtml, 'utf8');
+    }
+  }
+
+  const requiredFiles = [
+    'css/index.css',
+    'js/main.js',
+    '2026/12/25/quantum-geometry-roadmap/index.html',
+    '2026/12/25/non-hermitian-physics-roadmap/index.html',
+    '2026/12/25/ginzburg-landau-theory-practical-guide/index.html',
+    'about/index.html'
+  ];
+  const missingFiles = requiredFiles.filter(file => !fs.existsSync(path.join(publicDir, file)));
+  const postHtml = fs.readFileSync(path.join(publicDir, requiredFiles[2]), 'utf8');
+  const glHtml = fs.readFileSync(path.join(publicDir, requiredFiles[4]), 'utf8');
+  const lowerHtml = html.toLowerCase();
+
+  const checks = {
+    homepageBytes: Buffer.byteLength(html),
+    hasHtmlDocument: lowerHtml.includes('<html') && lowerHtml.includes('</html>'),
+    hasBody: lowerHtml.includes('<body') && lowerHtml.includes('</body>'),
+    hasButterflyStylesheet: html.includes('css/index.css'),
+    hasCustomHomepageStylesheetInHead: html.slice(0, html.indexOf('</head>')).includes(homepageCssHref),
+    hasHomepageBodyClass: /<body[^>]*class=["'][^"']*home-landing/.test(html),
+    hasResearchHero: html.includes('research-hero-v2'),
+    hasResearchTopicCards: html.includes('research-card'),
+    hasKnowledgeSection: html.includes('home-knowledge'),
+    hasLatestNoteCards: html.includes('latest-card'),
+    hasResearchPostOnHome: html.includes('A Roadmap to Quantum Geometry'),
+    articleBytes: Buffer.byteLength(postHtml),
+    articleHasContent: postHtml.includes('Quantum geometry describes how quantum states change'),
+    glArticleBytes: Buffer.byteLength(glHtml),
+    glArticleHasContent: glHtml.includes('Ginzburg') && glHtml.includes('microscopic') && glHtml.includes('pair susceptibility'),
+    glArticleHasPracticalWorkflow: glHtml.includes('Turning a research question into a GL calculation'),
+    missingFiles
+  };
+  console.log('SITE_CHECK', JSON.stringify(checks));
+
+  if (
+    checks.homepageBytes < 5000 ||
+    !checks.hasHtmlDocument ||
+    !checks.hasBody ||
+    !checks.hasButterflyStylesheet ||
+    !checks.hasCustomHomepageStylesheetInHead ||
+    !checks.hasHomepageBodyClass ||
+    !checks.hasResearchHero ||
+    !checks.hasResearchTopicCards ||
+    !checks.hasKnowledgeSection ||
+    !checks.hasLatestNoteCards ||
+    !checks.hasResearchPostOnHome ||
+    checks.articleBytes < 3000 ||
+    !checks.articleHasContent ||
+    checks.glArticleBytes < 10000 ||
+    !checks.glArticleHasContent ||
+    !checks.glArticleHasPracticalWorkflow ||
+    missingFiles.length
+  ) {
+    throw new Error('Generated site failed structural/content validation; refusing to deploy.');
+  }
+
+  await hexo.exit();
+}
+
+build().catch(async error => {
+  console.error(error);
+  try { await hexo.exit(); } catch (_) {}
+  process.exit(1);
+});
+),
+    glZhArticleBytes: Buffer.byteLength(glZhHtml),
+    glZhHasContent: glZhHtml.includes('Ginzburg') && glZhHtml.includes('配对易感率') && glZhHtml.includes('实际科研'),
+    glZhHasMathJaxInHead: glZhHead.includes('MathJax-script') && glZhHead.includes('mathjax@3.2.2'),
+    glZhHasLanguageSwitch: glZhHtml.includes('/2026/12/25/ginzburg-landau-theory-practical-guide/'),
+    missingFiles
+  };
+  console.log('SITE_CHECK', JSON.stringify(checks));
+
+  if (
+    checks.homepageBytes < 5000 ||
+    !checks.hasHtmlDocument ||
+    !checks.hasBody ||
+    !checks.hasButterflyStylesheet ||
+    !checks.hasCustomHomepageStylesheetInHead ||
+    !checks.hasHomepageBodyClass ||
+    !checks.hasResearchHero ||
+    !checks.hasResearchTopicCards ||
+    !checks.hasKnowledgeSection ||
+    !checks.hasLatestNoteCards ||
+    !checks.hasResearchPostOnHome ||
+    checks.articleBytes < 3000 ||
+    !checks.articleHasContent ||
+    checks.glArticleBytes < 10000 ||
+    !checks.glArticleHasContent ||
+    !checks.glArticleHasPracticalWorkflow ||
+    missingFiles.length
+  ) {
+    throw new Error('Generated site failed structural/content validation; refusing to deploy.');
+  }
+
+  await hexo.exit();
+}
+
+build().catch(async error => {
+  console.error(error);
+  try { await hexo.exit(); } catch (_) {}
+  process.exit(1);
+});
+, '
+    'css/index.css',
+    'js/main.js',
+    '2026/12/25/quantum-geometry-roadmap/index.html',
+    '2026/12/25/non-hermitian-physics-roadmap/index.html',
+    '2026/12/25/ginzburg-landau-theory-practical-guide/index.html',
+    'about/index.html'
+  ];
+  const missingFiles = requiredFiles.filter(file => !fs.existsSync(path.join(publicDir, file)));
+  const postHtml = fs.readFileSync(path.join(publicDir, requiredFiles[2]), 'utf8');
+  const glHtml = fs.readFileSync(path.join(publicDir, requiredFiles[4]), 'utf8');
+  const lowerHtml = html.toLowerCase();
+
+  const checks = {
+    homepageBytes: Buffer.byteLength(html),
+    hasHtmlDocument: lowerHtml.includes('<html') && lowerHtml.includes('</html>'),
+    hasBody: lowerHtml.includes('<body') && lowerHtml.includes('</body>'),
+    hasButterflyStylesheet: html.includes('css/index.css'),
+    hasCustomHomepageStylesheetInHead: html.slice(0, html.indexOf('</head>')).includes(homepageCssHref),
+    hasHomepageBodyClass: /<body[^>]*class=["'][^"']*home-landing/.test(html),
+    hasResearchHero: html.includes('research-hero-v2'),
+    hasResearchTopicCards: html.includes('research-card'),
+    hasKnowledgeSection: html.includes('home-knowledge'),
+    hasLatestNoteCards: html.includes('latest-card'),
+    hasResearchPostOnHome: html.includes('A Roadmap to Quantum Geometry'),
+    articleBytes: Buffer.byteLength(postHtml),
+    articleHasContent: postHtml.includes('Quantum geometry describes how quantum states change'),
+    glArticleBytes: Buffer.byteLength(glHtml),
+    glArticleHasContent: glHtml.includes('Ginzburg') && glHtml.includes('microscopic') && glHtml.includes('pair susceptibility'),
+    glArticleHasPracticalWorkflow: glHtml.includes('Turning a research question into a GL calculation'),
+    missingFiles
+  };
+  console.log('SITE_CHECK', JSON.stringify(checks));
+
+  if (
+    checks.homepageBytes < 5000 ||
+    !checks.hasHtmlDocument ||
+    !checks.hasBody ||
+    !checks.hasButterflyStylesheet ||
+    !checks.hasCustomHomepageStylesheetInHead ||
+    !checks.hasHomepageBodyClass ||
+    !checks.hasResearchHero ||
+    !checks.hasResearchTopicCards ||
+    !checks.hasKnowledgeSection ||
+    !checks.hasLatestNoteCards ||
+    !checks.hasResearchPostOnHome ||
+    checks.articleBytes < 3000 ||
+    !checks.articleHasContent ||
+    checks.glArticleBytes < 10000 ||
+    !checks.glArticleHasContent ||
+    !checks.glArticleHasPracticalWorkflow ||
+    missingFiles.length
+  ) {
+    throw new Error('Generated site failed structural/content validation; refusing to deploy.');
+  }
+
+  await hexo.exit();
+}
+
+build().catch(async error => {
+  console.error(error);
+  try { await hexo.exit(); } catch (_) {}
+  process.exit(1);
+});
+]],
+    displayMath: [['$', '$']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>`;
+  for (const relativeFile of glArticleFiles) {
+    const articlePath = path.join(publicDir, relativeFile);
+    if (!fs.existsSync(articlePath)) {
+      throw new Error('Missing GL language page: ' + relativeFile);
+    }
+    let articleHtml = fs.readFileSync(articlePath, 'utf8');
+    const headEnd = articleHtml.indexOf('</head>');
+    if (headEnd < 0) throw new Error('Missing head element in ' + relativeFile);
+    const additions = [
+      articleHtml.includes(articleCssHref) ? '' : '<link rel="stylesheet" href="' + articleCssHref + '">',
+      articleHtml.includes('MathJax-script') ? '' : mathJaxConfig
+    ].filter(Boolean).join('\\n');
+    if (additions) {
+      articleHtml = articleHtml.slice(0, headEnd) + additions + '\\n' + articleHtml.slice(headEnd);
+      fs.writeFileSync(articlePath, articleHtml, 'utf8');
+    }
+  }
+
   const requiredFiles = [
     'css/index.css',
     'js/main.js',
