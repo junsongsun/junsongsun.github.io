@@ -48,7 +48,6 @@ async function build() {
     'hexo-renderer-marked',
     'hexo-renderer-pug',
     'hexo-renderer-stylus',
-    'hexo-generator-index',
     'hexo-generator-archive',
     'hexo-generator-category',
     'hexo-generator-tag',
