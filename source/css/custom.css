@@ -156,30 +156,30 @@
 
 
 /* Make the custom research landing page independent of Butterfly's blog chrome. */
-body:has(.research-home) #page-header { display: none !important; }
-body:has(.research-home) #aside-content { display: none !important; }
-body:has(.research-home) #content-inner { max-width: 1240px; }
-body:has(.research-home) #recent-posts { width: 100%; }
-body:has(.research-home) #recent-posts > .recent-post-item { display: none; }
-body:has(.research-home) #recent-posts .research-home { display: block; }
-body:has(.research-home) #content-inner { padding-top: 2.2rem; }
-body:has(.research-home) #article-container { padding: 0; }
+body.home-landing #page-header { display: none !important; }
+body.home-landing #aside-content { display: none !important; }
+body.home-landing #content-inner { max-width: 1240px; }
+body.home-landing #recent-posts { width: 100%; }
+body.home-landing #recent-posts > .recent-post-item { display: none; }
+body.home-landing #recent-posts .research-home { display: block; }
+body.home-landing #content-inner { padding-top: 2.2rem; }
+body.home-landing #article-container { padding: 0; }
 @media (max-width: 768px) {
-  body:has(.research-home) #content-inner { padding: 1rem; }
+  body.home-landing #content-inner { padding: 1rem; }
 }
 
 
 /* Refined academic landing page */
-body:has(.research-home) {
+body.home-landing {
   background:
     radial-gradient(ellipse at 12% 8%, rgba(218,229,244,.34), transparent 30%),
     #f7f9fc;
 }
-body:has(.research-home) #content-inner {
+body.home-landing #content-inner {
   max-width: 1320px !important;
   padding: 2.4rem 2.2rem 4.5rem !important;
 }
-body:has(.research-home) #recent-posts > .recent-post-item:has(.research-home) {
+body.home-landing #recent-posts > .recent-post-item:has(.research-home) {
   overflow: visible !important;
 }
 .research-home { max-width: 1180px; }
@@ -286,13 +286,13 @@ body:has(.research-home) #recent-posts > .recent-post-item:has(.research-home) {
   background: rgba(255,255,255,.72);
 }
 @media (max-width: 850px) {
-  body:has(.research-home) #content-inner { padding: 1.4rem 1.2rem 3rem !important; }
+  body.home-landing #content-inner { padding: 1.4rem 1.2rem 3rem !important; }
   .research-hero-v2 { min-height: 490px; }
   .research-hero-v2:after { width: 300px; height: 300px; right: -5%; }
   .latest-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  body:has(.research-home) #content-inner { padding: .9rem .85rem 2.5rem !important; }
+  body.home-landing #content-inner { padding: .9rem .85rem 2.5rem !important; }
   .research-hero-v2 { min-height: 470px; margin-bottom: 3.5rem; border-radius: 17px; }
   .research-hero-v2:after { width: 220px; height: 220px; right: -20%; top: 62%; }
   .research-home .section-heading { display: block; }
@@ -300,4 +300,51 @@ body:has(.research-home) #recent-posts > .recent-post-item:has(.research-home) {
   .research-home .research-card { padding: 1.35rem; }
   .latest-card { min-height: 190px; padding: 1.3rem; }
   .home-about { padding: 1.4rem 1.2rem; }
+}
+
+
+/* Deterministic landing-page switch: applied by the homepage's tiny marker script. */
+body.home-landing #page-header,
+body.home-landing #aside-content,
+body.home-landing #post-info,
+body.home-landing #footer { display: none !important; }
+body.home-landing #content-inner {
+  display: block !important;
+  width: min(100% - 48px, 1280px) !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  padding: 34px 0 64px !important;
+}
+body.home-landing #recent-posts {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.home-landing #recent-posts > .recent-post-item {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.home-landing #recent-posts .recent-post-info,
+body.home-landing #recent-posts .post-content {
+  padding: 0 !important;
+  background: transparent !important;
+}
+body.home-landing #recent-posts .research-home { width: 100%; }
+body.home-landing #recent-posts .research-hero-v2 { margin-top: 0 !important; }
+body.home-landing #recent-posts .home-section,
+body.home-landing #recent-posts .home-knowledge,
+body.home-landing #recent-posts .latest-section,
+body.home-landing #recent-posts .home-about { display: block; }
+body.home-landing { background: #f6f8fb !important; }
+@media (max-width: 768px) {
+  body.home-landing #content-inner { width: calc(100% - 28px) !important; padding-top: 18px !important; }
 }
