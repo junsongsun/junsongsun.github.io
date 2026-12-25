@@ -3,23 +3,7 @@ title: Home
 date: 2026-12-25 09:00:00
 ---
 
-<style>
-/* Homepage-only layout overrides: keep the landing page outside the blog-card chrome. */
-body:has(.research-home) #page-header { display: none !important; }
-body:has(.research-home) #aside-content { display: none !important; }
-body:has(.research-home) #content-inner { max-width: 1240px !important; padding-top: 2.2rem !important; }
-body:has(.research-home) #recent-posts { width: 100% !important; }
-body:has(.research-home) #recent-posts > .recent-post-item:has(.research-home) {
-  width: 100% !important; max-width: none !important; margin: 0 !important;
-  padding: 0 !important; border: 0 !important; border-radius: 0 !important;
-  background: transparent !important; box-shadow: none !important;
-}
-body:has(.research-home) #article-container { padding: 0 !important; }
-body:has(.research-home) .research-home { max-width: 1160px; margin: 0 auto; }
-@media (max-width: 768px) {
-  body:has(.research-home) #content-inner { padding: 1rem !important; }
-}
-</style>
+<link rel="stylesheet" href="/css/custom.css?v=20261225-6">
 
 <script>
 (function () {
