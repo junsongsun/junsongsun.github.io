@@ -427,3 +427,72 @@ body.home-landing .home-about {
   body.home-landing .latest-grid { grid-template-columns: 1fr !important; }
   body.home-landing .home-about { display: block !important; }
 }
+
+
+/* Bilingual GL research article and MathJax typography */
+.gl-language-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 1.35rem;
+  padding: .65rem .8rem;
+  border: 1px solid #e2e9f2;
+  border-radius: 10px;
+  background: linear-gradient(110deg,#f7f9fc,#fff);
+  width: fit-content;
+}
+.gl-language-switch span {
+  margin-right: .35rem;
+  color: #8291a5;
+  font-size: .64rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+.gl-language-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 66px;
+  padding: .38rem .72rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #52657e !important;
+  font-size: .77rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.gl-language-switch a:hover {
+  color: #284d7d !important;
+  background: #edf3fb;
+}
+.gl-language-switch a.active {
+  color: #fff !important;
+  background: #1e3554;
+  border-color: #1e3554;
+}
+#article-container mjx-container {
+  color: inherit;
+  font-size: 1.02em;
+}
+#article-container mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 1.15rem 0;
+  padding: .3rem 0;
+  text-align: center;
+}
+#article-container mjx-container[display="true"]::-webkit-scrollbar {
+  height: 5px;
+}
+@media (max-width: 600px) {
+  .gl-language-switch {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  #article-container mjx-container[display="true"] {
+    text-align: left;
+  }
+}
