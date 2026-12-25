@@ -47,7 +47,12 @@ async function build() {
   for (const name of [
     'hexo-renderer-marked',
     'hexo-renderer-pug',
-    'hexo-renderer-stylus'
+    'hexo-renderer-stylus',
+    'hexo-generator-index',
+    'hexo-generator-archive',
+    'hexo-generator-category',
+    'hexo-generator-tag',
+    'hexo-generator-searchdb'
   ]) {
     await hexo.loadPlugin(require.resolve(name));
   }
@@ -155,6 +160,109 @@ async function build() {
     }
   }
 
+  // Correct the theme's stock author-card placeholder link on every page.
+  function collectHtmlFiles(directory) {
+    return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+      const fullPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) return collectHtmlFiles(fullPath);
+      return entry.isFile() && entry.name.endsWith('.html') ? [fullPath] : [];
+    });
+  }
+
+  const generatedHtmlFiles = collectHtmlFiles(publicDir);
+  for (const file of generatedHtmlFiles) {
+    const page = fs.readFileSync(file, 'utf8');
+    const correctedPage = page.replace(/https:\/\/github\.com\/xxxxxx/gi, 'https://github.com/junsongsun');
+    if (correctedPage !== page) fs.writeFileSync(file, correctedPage, 'utf8');
+  }
+
+  function decodeHtmlEntities(value) {
+    return value
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&#x27;/gi, "'");
+  }
+
+  function safeDecodeURIComponent(value) {
+    try { return decodeURIComponent(value); } catch (_) { return value; }
+  }
+
+  function resolveLocalLink(fromFile, href) {
+    const cleanHref = decodeHtmlEntities(href.trim());
+    if (
+      !cleanHref ||
+      cleanHref.startsWith('//') ||
+      /^(?:[a-z][a-z0-9+.-]*:)/i.test(cleanHref)
+    ) return null;
+
+    const hashIndex = cleanHref.indexOf('#');
+    const beforeHash = hashIndex >= 0 ? cleanHref.slice(0, hashIndex) : cleanHref;
+    const rawFragment = hashIndex >= 0 ? cleanHref.slice(hashIndex + 1) : '';
+    const pathPart = beforeHash.split('?')[0];
+    const decodedFragment = safeDecodeURIComponent(rawFragment);
+
+    let targetPath;
+    if (!pathPart) {
+      targetPath = fromFile;
+    } else if (pathPart.startsWith('/')) {
+      targetPath = path.resolve(publicDir, '.' + safeDecodeURIComponent(pathPart));
+    } else {
+      targetPath = path.resolve(path.dirname(fromFile), safeDecodeURIComponent(pathPart));
+    }
+
+    const candidates = [targetPath];
+    if (!path.extname(targetPath)) {
+      candidates.push(path.join(targetPath, 'index.html'));
+      candidates.push(targetPath + '.html');
+    } else if (fs.existsSync(targetPath) && fs.statSync(targetPath).isDirectory()) {
+      candidates.unshift(path.join(targetPath, 'index.html'));
+    }
+
+    const resolvedFile = candidates.find(candidate =>
+      fs.existsSync(candidate) && fs.statSync(candidate).isFile()
+    );
+    if (!resolvedFile) {
+      return { href: cleanHref, reason: 'target page or file does not exist' };
+    }
+
+    if (decodedFragment && resolvedFile.endsWith('.html')) {
+      const targetHtml = fs.readFileSync(resolvedFile, 'utf8');
+      const ids = new Set();
+      const idPattern = /\b(?:id|name)\s*=\s*(["'])(.*?)\1/gi;
+      let idMatch;
+      while ((idMatch = idPattern.exec(targetHtml)) !== null) {
+        ids.add(decodeHtmlEntities(idMatch[2]));
+      }
+      if (!ids.has(decodedFragment)) {
+        return { href: cleanHref, reason: 'fragment target does not exist', fragment: decodedFragment };
+      }
+    }
+
+    return null;
+  }
+
+  const brokenInternalLinks = [];
+  for (const file of generatedHtmlFiles) {
+    const page = fs.readFileSync(file, 'utf8');
+    const anchorPattern = /<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\1/gi;
+    let anchorMatch;
+    while ((anchorMatch = anchorPattern.exec(page)) !== null) {
+      const broken = resolveLocalLink(file, anchorMatch[2]);
+      if (broken) {
+        brokenInternalLinks.push({
+          page: path.relative(publicDir, file),
+          ...broken
+        });
+      }
+    }
+  }
+  console.log('LINK_AUDIT', JSON.stringify({
+    htmlFiles: generatedHtmlFiles.length,
+    brokenCount: brokenInternalLinks.length,
+    broken: brokenInternalLinks.slice(0, 60)
+  }));
+
   const requiredFiles = [
     'css/index.css',
     'js/main.js',
@@ -164,7 +272,14 @@ async function build() {
     'zh/ginzburg-landau-theory/index.html',
     '2026/12/25/spin-singlet-triplet-unitary-pairing/index.html',
     'zh/spin-singlet-triplet-unitary-pairing/index.html',
-    'about/index.html'
+    'about/index.html',
+    'archives/index.html',
+    'archives/2026/12/index.html',
+    'categories/index.html',
+    'categories/Quantum-Geometry/index.html',
+    'categories/Non-Hermitian-Physics/index.html',
+    'categories/Superconductivity/index.html',
+    'tags/index.html'
   ];
   const missingFiles = requiredFiles.filter(file => !fs.existsSync(path.join(publicDir, file)));
   const postHtml = fs.readFileSync(path.join(publicDir, requiredFiles[2]), 'utf8');
@@ -243,6 +358,8 @@ async function build() {
         pairingZhHtml.slice(mathStart, mathEnd).includes('Psi_{') &&
         (pairingZhHtml.match(/class="gl-display-math"/g) || []).length >= 35;
     })(),
+    hasNoBrokenInternalLinks: brokenInternalLinks.length === 0,
+    brokenInternalLinkCount: brokenInternalLinks.length,
     missingFiles
   };
   console.log('SITE_CHECK', JSON.stringify(checks));
@@ -286,6 +403,7 @@ async function build() {
     !checks.pairingZhHasMathJax ||
     !checks.pairingZhHasLanguageSwitch ||
     !checks.pairingZhHasNambuDisplayMath ||
+    !checks.hasNoBrokenInternalLinks ||
     missingFiles.length
   ) {
     throw new Error('Generated site failed structural/content validation; refusing to deploy.');
