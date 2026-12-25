@@ -33,6 +33,7 @@ This note follows the BdG-based discussion in [“From the BdG equation to singl
 
 Consider a translationally invariant spinful superconductor. In the Nambu basis
 
+<div class="gl-display-math">
 $$
 
 \Psi_{\mathbf k}=
@@ -40,9 +41,12 @@ $$
 c^\dagger_{-\mathbf k\uparrow},c^\dagger_{-\mathbf k\downarrow})^T,
 
 $$
+</div>
+
 
 a common convention for the BdG Hamiltonian is
 
+<div class="gl-display-math">
 $$
 
 \mathcal H_{\mathrm{BdG}}(\mathbf k)=
@@ -52,9 +56,12 @@ h(\mathbf k) & \Delta(\mathbf k)\\
 \end{pmatrix}.
 
 $$
+</div>
+
 
 The quasiparticle wave function satisfies
 
+<div class="gl-display-math">
 $$
 
 \mathcal H_{\mathrm{BdG}}(\mathbf k)
@@ -63,6 +70,8 @@ $$
 \begin{pmatrix}u(\mathbf k)\\v(\mathbf k)\end{pmatrix}.
 
 $$
+</div>
+
 
 Here $h(\mathbf k)$ is the normal-state Hamiltonian in spin space and $\Delta(\mathbf k)$ is the $2\times2$ spin-pairing matrix. The precise placement of daggers and transposes depends on the chosen Nambu convention; the physical constraints do not.
 
@@ -70,20 +79,26 @@ Here $h(\mathbf k)$ is the normal-state Hamiltonian in spin space and $\Delta(\m
 
 The pair amplitude changes sign when the two electrons are exchanged. In the spin-only notation this gives
 
+<div class="gl-display-math">
 $$
 
 \boxed{\Delta(\mathbf k)=-\Delta^T(-\mathbf k).}
 
 $$
+</div>
+
 
 More generally, retaining orbital labels and Matsubara frequency,
 
+<div class="gl-display-math">
 $$
 
 \Delta_{\alpha a,\beta b}(\mathbf k,i\omega_n)
 =-\Delta_{\beta b,\alpha a}(-\mathbf k,-i\omega_n).
 
 $$
+</div>
+
 
 The indices $\alpha,\beta$ label spin and $a,b$ label orbitals or other internal degrees of freedom. This is the Pauli principle for a Cooper pair. It is the safest starting point for classifying pairing: the *complete* pair wave function, not one factor in isolation, must be antisymmetric.
 
@@ -91,6 +106,7 @@ The indices $\alpha,\beta$ label spin and $a,b$ label orbitals or other internal
 
 For a two-component spin-$1/2$ degree of freedom, any $2\times2$ gap matrix can be uniquely decomposed as
 
+<div class="gl-display-math">
 $$
 
 \boxed{\Delta(\mathbf k)=
@@ -98,11 +114,14 @@ $$
 \mathbf d(\mathbf k)\cdot\boldsymbol\sigma\right]i\sigma_y.}
 
 $$
+</div>
+
 
 The scalar $\psi$ is the singlet component, while the complex vector $\mathbf d=(d_x,d_y,d_z)$ describes the triplet component.
 
 In explicit matrix form,
 
+<div class="gl-display-math">
 $$
 
 \Delta=
@@ -112,11 +131,14 @@ $$
 \end{pmatrix}.
 
 $$
+</div>
+
 
 ### 2.1 Singlet: antisymmetric spin state
 
 The spin-singlet state has total spin $S=0$:
 
+<div class="gl-display-math">
 $$
 
 |0,0\rangle=
@@ -125,15 +147,20 @@ $$
 |\downarrow\uparrow\rangle\right).
 
 $$
+</div>
+
 
 Its spin wave function is antisymmetric under exchange. The corresponding gap matrix is
 
+<div class="gl-display-math">
 $$
 
 \Delta_s(\mathbf k)=\psi(\mathbf k)i\sigma_y
 =\begin{pmatrix}0&\psi\\-\psi&0\end{pmatrix}.
 
 $$
+</div>
+
 
 A pure singlet has no equal-spin components: it pairs opposite spins in the antisymmetric combination.
 
@@ -141,6 +168,7 @@ A pure singlet has no equal-spin components: it pairs opposite spins in the anti
 
 The spin-triplet sector has total spin $S=1$ and contains three spin states:
 
+<div class="gl-display-math">
 $$
 
 \begin{aligned}
@@ -151,6 +179,8 @@ $$
 \end{aligned}
 
 $$
+</div>
+
 
 The spin part is symmetric under exchange. The three components of $\mathbf d$ encode the relative amplitudes and phases of these triplet configurations. For example, a real $d_z$ component gives the $m_S=0$ combination, while suitable combinations of $d_x$ and $d_y$ produce equal-spin pairing.
 
@@ -162,12 +192,15 @@ This is a second, logically independent classification. It asks whether the pair
 
 For a spin-space gap matrix, define a unitary state by
 
+<div class="gl-display-math">
 $$
 
 \boxed{\Delta(\mathbf k)\Delta^\dagger(\mathbf k)
 =D(\mathbf k)\sigma_0,\qquad D(\mathbf k)\geq0.}
 
 $$
+</div>
+
 
 If the product is not proportional to the identity, the state is nonunitary. Where $D>0$, this definition means that $\Delta/\sqrt D$ is a unitary matrix. It does **not** require $\Delta\Delta^\dagger=\sigma_0$ itself.
 
@@ -177,12 +210,15 @@ A useful interpretation comes from the simplest normal state, $h(\mathbf k)=\xi_
 
 For $\Delta_s=\psi i\sigma_y$,
 
+<div class="gl-display-math">
 $$
 
 \Delta_s\Delta_s^\dagger
 =|\psi|^2\sigma_0.
 
 $$
+</div>
+
 
 A pure spin-singlet state is therefore always unitary.
 
@@ -190,14 +226,18 @@ A pure spin-singlet state is therefore always unitary.
 
 For a pure triplet,
 
+<div class="gl-display-math">
 $$
 
 \Delta_t=(\mathbf d\cdot\boldsymbol\sigma)i\sigma_y.
 
 $$
+</div>
+
 
 Using
 
+<div class="gl-display-math">
 $$
 
 (\mathbf a\cdot\boldsymbol\sigma)
@@ -206,9 +246,12 @@ $$
 +i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma,
 
 $$
+</div>
+
 
 one obtains
 
+<div class="gl-display-math">
 $$
 
 \boxed{\Delta_t\Delta_t^\dagger
@@ -216,18 +259,24 @@ $$
 i(\mathbf d\times\mathbf d^*)\cdot\boldsymbol\sigma.}
 
 $$
+</div>
+
 
 Introduce
 
+<div class="gl-display-math">
 $$
 
 \boxed{\mathbf q(\mathbf k)=
 i\,\mathbf d(\mathbf k)\times\mathbf d^*(\mathbf k).}
 
 $$
+</div>
+
 
 The vector $\mathbf q$ is real. The unitary criterion becomes
 
+<div class="gl-display-math">
 $$
 
 \begin{aligned}
@@ -236,6 +285,8 @@ $$
 \end{aligned}
 
 $$
+</div>
+
 
 Equivalently, a pure triplet is unitary when $\mathbf d$ and $\mathbf d^*$ are parallel. A complex $\mathbf d$ does not automatically imply nonunitarity: its components may all share a common phase.
 
@@ -247,32 +298,42 @@ In the usual spin-triplet setting, $\mathbf q$ measures the spin-polarized part 
 
 **A chiral triplet state.** Let
 
+<div class="gl-display-math">
 $$
 
 \mathbf d(\mathbf k)=
 \Delta_0(\sin k_x+i\sin k_y)\,\hat{\mathbf z}.
 
 $$
+</div>
+
 
 The scalar factor is complex, but the vector direction is fixed. Consequently $\mathbf d\times\mathbf d^*=0$: the state is unitary. Nevertheless, the chiral phase generally breaks time-reversal symmetry. Thus
 
+<div class="gl-display-math">
 $$
 
 \text{unitary}\;\not\Rightarrow\;\text{time-reversal invariant}.
 
 $$
+</div>
+
 
 **A fully spin-polarized triplet example.** Let $f(\mathbf k)$ be a real odd function and choose
 
+<div class="gl-display-math">
 $$
 
 \mathbf d(\mathbf k)=
 \frac{\Delta_0 f(\mathbf k)}{\sqrt2}(1,i,0),
 
 $$
+</div>
+
 
 with real $\Delta_0$. Then
 
+<div class="gl-display-math">
 $$
 
 \Delta_{\uparrow\uparrow}
@@ -281,6 +342,8 @@ $$
 =d_x+i d_y=0.
 
 $$
+</div>
+
 
 Only the $\uparrow\uparrow$ channel is present in this spin basis. Here $\mathbf q\neq0$, so the state is nonunitary. It has a spin-selective pairing structure.
 
@@ -294,14 +357,18 @@ These examples establish three important distinctions:
 
 For the general gap
 
+<div class="gl-display-math">
 $$
 
 \Delta=(\psi\sigma_0+\mathbf d\cdot\boldsymbol\sigma)i\sigma_y,
 
 $$
+</div>
+
 
 direct multiplication gives
 
+<div class="gl-display-math">
 $$
 
 \boxed{
@@ -312,9 +379,12 @@ $$
 }
 
 $$
+</div>
+
 
 The general unitary condition is therefore
 
+<div class="gl-display-math">
 $$
 
 \boxed{
@@ -323,6 +393,8 @@ $$
 }
 
 $$
+</div>
+
 
 The first two terms describe singlet–triplet interference; the cross product describes the internal complex structure of the triplet vector. One must use this full condition for a mixed state. Checking only $\mathbf d\times\mathbf d^*=0$ is insufficient.
 
@@ -332,27 +404,36 @@ For example, $\psi=\Delta_s$ and $\mathbf d=i\Delta_t\hat{\mathbf z}$ with real 
 
 Parity is different from spin exchange. In a crystal with inversion symmetry, a Cooper-pair state can be classified by how it transforms under spatial inversion:
 
+<div class="gl-display-math">
 $$
 
 \mathbf k\longrightarrow-\mathbf k.
 
 $$
+</div>
+
 
 For a single-orbital basis in which inversion acts trivially on the orbital label, an even-parity gap obeys
 
+<div class="gl-display-math">
 $$
 
 \Delta(-\mathbf k)=+\Delta(\mathbf k),
 
 $$
+</div>
+
 
 whereas an odd-parity gap obeys
 
+<div class="gl-display-math">
 $$
 
 \Delta(-\mathbf k)=-\Delta(\mathbf k).
 
 $$
+</div>
+
 
 In a centrosymmetric crystal these are often denoted gerade (g, even) and ungerade (u, odd).
 
@@ -362,30 +443,40 @@ Parity is a property under **spatial inversion**, not under exchange of the two 
 
 For a single orbital and even-frequency pairing, the Pauli constraint reduces to
 
+<div class="gl-display-math">
 $$
 
 \Delta(\mathbf k)=-\Delta^T(-\mathbf k).
 
 $$
+</div>
+
 
 The singlet spin matrix $i\sigma_y$ is antisymmetric, so its momentum coefficient must be even:
 
+<div class="gl-display-math">
 $$
 
 \psi(-\mathbf k)=+\psi(\mathbf k).
 
 $$
+</div>
+
 
 The triplet spin matrices $(\sigma_i i\sigma_y)$ are symmetric, so their momentum coefficients must be odd:
 
+<div class="gl-display-math">
 $$
 
 \mathbf d(-\mathbf k)=-\mathbf d(\mathbf k).
 
 $$
+</div>
+
 
 Thus, in this familiar setting,
 
+<div class="gl-display-math">
 $$
 
 \boxed{
@@ -396,6 +487,8 @@ $$
 \end{array}}
 
 $$
+</div>
+
 
 This is the standard singlet-even / triplet-odd rule. It is a consequence of the Pauli principle **plus** the single-orbital and even-frequency assumptions; it is not an unconditional identity.
 
@@ -415,6 +508,7 @@ The full Pauli constraint includes spin, momentum, orbital, and frequency exchan
 
 Odd-frequency pairing provides another possibility. For a single orbital, a spin-triplet state can be even in momentum if it is odd in frequency; a spin-singlet state can be odd in momentum if it is odd in frequency. These possibilities are often discussed using the compact rule
 
+<div class="gl-display-math">
 $$
 
 (\text{spin exchange})\times
@@ -423,6 +517,8 @@ $$
 (\text{frequency parity})=-1.
 
 $$
+</div>
+
 
 Each factor is $+1$ for a symmetric part and $-1$ for an antisymmetric part. Their product must be $-1$.
 
@@ -461,15 +557,19 @@ The simplest illustration again assumes $h(\mathbf k)=\xi_{\mathbf k}\sigma_0$. 
 
 For a pure triplet,
 
+<div class="gl-display-math">
 $$
 
 \Delta\Delta^\dagger=
 |\mathbf d|^2\sigma_0+\mathbf q\cdot\boldsymbol\sigma.
 
 $$
+</div>
+
 
 Since the two eigenvalues of $\mathbf q\cdot\boldsymbol\sigma$ are $\pm|\mathbf q|$, the positive branches are
 
+<div class="gl-display-math">
 $$
 
 \boxed{
@@ -479,6 +579,8 @@ E_\pm(\mathbf k)=
 }
 
 $$
+</div>
+
 
 For a unitary state, $\mathbf q=0$ and the two pairing eigenvalues coincide in this spin-independent normal-state limit. For a nonunitary state, they are generally different, reflecting unequal pairing strengths in the two eigenchannels.
 
