@@ -108,16 +108,19 @@ async function build() {
     }
     let articleHtml = fs.readFileSync(articlePath, 'utf8');
 
-    // Normalize display-math paragraphs emitted by Marked. Depending on the
-    // exact Markdown context, soft line breaks may appear as <br> elements.
-    // Keep the TeX delimiters in one continuous text node for MathJax.
-    const mathDelimiter = String.fromCharCode(36, 36);
-    const displayMathPattern = /<p>\s*\$\$([\s\S]*?)\$\$\s*<\/p>/g;
-    articleHtml = articleHtml.replace(displayMathPattern, (whole, tex) => {
-      const normalizedTex = tex.replace(/<br\s*\/?>/gi, '\n');
-      return '<div class="gl-display-math">' + mathDelimiter + '\n' +
-        normalizedTex + '\n' + mathDelimiter + '</div>';
-    });
+    // The two pairing-symmetry notes wrap every display equation in a raw
+    // HTML math block before Markdown rendering, preserving TeX line breaks.
+    // The older GL notes still need post-render normalization of Marked output.
+    const isPairingArticle = relativeFile.includes('spin-singlet-triplet-unitary-pairing');
+    if (!isPairingArticle) {
+      const mathDelimiter = String.fromCharCode(36, 36);
+      const displayMathPattern = /<p>\s*\$\$([\s\S]*?)\$\$\s*<\/p>/g;
+      articleHtml = articleHtml.replace(displayMathPattern, (whole, tex) => {
+        const normalizedTex = tex.replace(/<br\s*\/?>/gi, '\n');
+        return '<div class="gl-display-math">' + mathDelimiter + '\n' +
+          normalizedTex + '\n' + mathDelimiter + '</div>';
+      });
+    }
     const normalizedDisplayMathCount =
       (articleHtml.match(/class="gl-display-math"/g) || []).length;
     console.log('MATH_CHECK', JSON.stringify({
