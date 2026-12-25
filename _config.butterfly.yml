@@ -50,6 +50,7 @@ aside:
   position: right
   card_author:
     enable: true
+    name: Junsong Sun
     description: "Postdoctoral researcher. Quantum geometry, superconductivity, and non-Hermitian physics."
     button:
       enable: true
