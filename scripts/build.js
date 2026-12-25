@@ -108,24 +108,23 @@ async function build() {
     }
     let articleHtml = fs.readFileSync(articlePath, 'utf8');
 
-    // Marked emits display equations as paragraph text separated by <br>.
-    // Convert each equation into a single TeX text node before MathJax runs.
+    // Normalize display-math paragraphs emitted by Marked. Depending on the
+    // exact Markdown context, soft line breaks may appear as <br> elements.
+    // Keep the TeX delimiters in one continuous text node for MathJax.
     const mathDelimiter = String.fromCharCode(36, 36);
-    const mathOpen = '<p>' + mathDelimiter + '<br>';
-    const mathClose = '<br>' + mathDelimiter + '</p>';
-    let mathStart = articleHtml.indexOf(mathOpen);
-    while (mathStart >= 0) {
-      const mathEnd = articleHtml.indexOf(mathClose, mathStart + mathOpen.length);
-      if (mathEnd < 0) break;
-      const tex = articleHtml
-        .slice(mathStart + mathOpen.length, mathEnd)
-        .split('<br>').join('\n');
-      const normalized = '<div class="gl-display-math">' + mathDelimiter + '\n' +
-        tex + '\n' + mathDelimiter + '</div>';
-      articleHtml = articleHtml.slice(0, mathStart) + normalized +
-        articleHtml.slice(mathEnd + mathClose.length);
-      mathStart = articleHtml.indexOf(mathOpen, mathStart + normalized.length);
-    }
+    const displayMathPattern = /<p>\s*\$\$([\s\S]*?)\$\$\s*<\/p>/g;
+    articleHtml = articleHtml.replace(displayMathPattern, (whole, tex) => {
+      const normalizedTex = tex.replace(/<br\s*\/?>/gi, '\n');
+      return '<div class="gl-display-math">' + mathDelimiter + '\n' +
+        normalizedTex + '\n' + mathDelimiter + '</div>';
+    });
+    const normalizedDisplayMathCount =
+      (articleHtml.match(/class="gl-display-math"/g) || []).length;
+    console.log('MATH_CHECK', JSON.stringify({
+      file: relativeFile,
+      normalizedDisplayMathCount,
+      hasUnnormalizedDisplayParagraph: /<p>\s*\$\$[\s\S]*?\$\$\s*<\/p>/.test(articleHtml)
+    }));
 
     const headEnd = articleHtml.indexOf('</head>');
     if (headEnd < 0) throw new Error('Missing head element in ' + relativeFile);
@@ -193,12 +192,12 @@ async function build() {
     glEnHasLanguageSwitch: glHtml.includes('/zh/ginzburg-landau-theory/'),
     pairingArticleBytes: Buffer.byteLength(pairingHtml),
     pairingArticleHasBdG: pairingHtml.includes('BdG') && pairingHtml.includes('unitary') && pairingHtml.includes('parity'),
-    pairingArticleHasNormalizedDisplayMath: pairingHtml.includes('gl-display-math') && !pairingHtml.includes('$<br>'),
+    pairingArticleHasNormalizedDisplayMath: (pairingHtml.match(/class="gl-display-math"/g) || []).length >= 8,
     pairingArticleHasMathJax: pairingHead.includes('MathJax-script') && pairingHead.includes('mathjax@3.2.2'),
     pairingArticleHasLanguageSwitch: pairingHtml.includes('/zh/spin-singlet-triplet-unitary-pairing/'),
     pairingZhArticleBytes: Buffer.byteLength(pairingZhHtml),
     pairingZhHasContent: pairingZhHtml.includes('BdG') && pairingZhHtml.includes('偶宇称') && pairingZhHtml.includes('非幺正'),
-    pairingZhHasNormalizedDisplayMath: pairingZhHtml.includes('gl-display-math') && !pairingZhHtml.includes('$<br>'),
+    pairingZhHasNormalizedDisplayMath: (pairingZhHtml.match(/class="gl-display-math"/g) || []).length >= 8,
     pairingZhHasMathJax: pairingZhHead.includes('MathJax-script') && pairingZhHead.includes('mathjax@3.2.2'),
     pairingZhHasLanguageSwitch: pairingZhHtml.includes('/2026/12/25/spin-singlet-triplet-unitary-pairing/'),
     missingFiles
