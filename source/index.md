@@ -4,32 +4,52 @@ date: 2026-12-25 09:00:00
 ---
 
 <div class="research-home">
-  <section class="research-hero">
-    <div class="hero-eyebrow"><span></span> THEORETICAL CONDENSED MATTER PHYSICS</div>
-    <h1>Understanding quantum matter<br><em>through geometry.</em></h1>
-    <p class="hero-lead">Research notes, mathematical derivations, and computational resources on the geometric and many-body aspects of quantum materials.</p>
-    <div class="hero-actions">
-      <a class="action-primary" href="/research/">Explore research <span>↗</span></a>
-      <a class="action-secondary" href="/knowledge/">Browse knowledge base <span>→</span></a>
+  <section class="research-hero-v2">
+    <div class="hero-copy">
+      <div class="hero-eyebrow"><span></span> THEORETICAL CONDENSED MATTER PHYSICS</div>
+      <h1>Quantum matter,<br><em>seen through geometry.</em></h1>
+      <p class="hero-lead">Exploring how the geometry and topology of quantum states shape electronic phases, superconductivity, and non-Hermitian phenomena.</p>
+      <div class="hero-actions">
+        <a class="action-primary" href="/research/">Explore research <span>↗</span></a>
+        <a class="action-secondary" href="/knowledge/">Enter knowledge base <span>→</span></a>
+      </div>
+      <div class="hero-meta"><span>QUANTUM GEOMETRY</span><b></b><span>SUPERCONDUCTIVITY</span><b></b><span>NON-HERMITIAN PHYSICS</span></div>
     </div>
-    <div class="hero-topics"><span>QUANTUM GEOMETRY</span><i></i><span>SUPERCONDUCTIVITY</span><i></i><span>NON-HERMITIAN PHYSICS</span></div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+      <div class="orbit-core"><span>Q</span><small>GEOMETRY</small></div>
+      <span class="orbit-label label-top">Berry curvature</span>
+      <span class="orbit-label label-right">Quantum metric</span>
+      <span class="orbit-label label-bottom">Band topology</span>
+      <span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span><span class="orbit-dot dot-three"></span>
+    </div>
+    <div class="hero-index">RESEARCH &nbsp; / &nbsp; NOTES &nbsp; / &nbsp; IDEAS</div>
   </section>
+
   <section class="home-section">
-    <div class="section-heading"><div><span class="section-kicker">01 / RESEARCH</span><h2>Research interests</h2></div><a href="/research/">View research <span>→</span></a></div>
+    <div class="section-heading"><div><span class="section-kicker">01 / RESEARCH</span><h2>Questions that guide my research</h2></div><a href="/research/">Research overview <span>→</span></a></div>
+    <p class="section-intro">A common thread across these topics is the role of quantum-state geometry in understanding the properties of matter.</p>
     <div class="research-grid">
-      <a class="research-card" href="/knowledge/#quantum-geometry"><span class="card-number">01</span><div class="card-symbol">◇</div><h3>Quantum Geometry</h3><p>Quantum geometric tensor, Berry phases, quantum metric, and geometry of degenerate band subspaces.</p><span class="card-link">Explore topic ↗</span></a>
-      <a class="research-card" href="/knowledge/#superconductivity"><span class="card-number">02</span><div class="card-symbol">⌁</div><h3>Superconductivity</h3><p>Pairing instabilities, BdG theory, superfluid weight, and geometric contributions to superconductivity.</p><span class="card-link">Explore topic ↗</span></a>
-      <a class="research-card" href="/knowledge/#non-hermitian"><span class="card-number">03</span><div class="card-symbol">⟷</div><h3>Non-Hermitian Physics</h3><p>Non-Hermitian skin effect, generalized Brillouin zone, non-Bloch bands, and Wannier theory.</p><span class="card-link">Explore topic ↗</span></a>
-      <a class="research-card" href="/knowledge/#flat-bands"><span class="card-number">04</span><div class="card-symbol">∥</div><h3>Flat Bands & Many-Body Physics</h3><p>Flat-band topology, projected interactions, correlated phases, and Fermi-liquid instabilities.</p><span class="card-link">Explore topic ↗</span></a>
+      <a class="research-card" href="/knowledge/#quantum-geometry"><span class="card-number">01</span><div class="card-symbol">◇</div><h3>Quantum Geometry</h3><p>How do Berry curvature, quantum metric, and non-Abelian geometry encode the structure and response of quantum states?</p><span class="card-link">Explore topic ↗</span></a>
+      <a class="research-card" href="/knowledge/#superconductivity"><span class="card-number">02</span><div class="card-symbol">⌁</div><h3>Superconductivity</h3><p>How does band geometry influence pairing, superfluid response, and superconducting instabilities?</p><span class="card-link">Explore topic ↗</span></a>
+      <a class="research-card" href="/knowledge/#non-hermitian"><span class="card-number">03</span><div class="card-symbol">⟷</div><h3>Non-Hermitian Physics</h3><p>How should band geometry, topology, and Wannier descriptions be formulated in open systems?</p><span class="card-link">Explore topic ↗</span></a>
+      <a class="research-card" href="/knowledge/#flat-bands"><span class="card-number">04</span><div class="card-symbol">∥</div><h3>Flat Bands & Many-Body Physics</h3><p>How do quantum geometry and interactions cooperate to produce correlated phases and instabilities?</p><span class="card-link">Explore topic ↗</span></a>
     </div>
   </section>
-  <section class="home-section home-lower">
-    <div class="section-heading"><div><span class="section-kicker">02 / KNOWLEDGE</span><h2>Notes built for understanding</h2></div><a href="/knowledge/">Open knowledge base <span>→</span></a></div>
-    <p class="section-intro">A structured, evolving collection that connects fundamental concepts, careful derivations, physical interpretations, and research literature.</p>
-    <div class="knowledge-pill-row"><span>Concepts & foundations</span><span>Mathematical derivations</span><span>Literature notes</span><span>Numerical methods</span></div>
+
+  <section class="home-knowledge">
+    <div class="knowledge-copy"><span class="section-kicker">02 / PERSONAL KNOWLEDGE BASE</span><h2>From fundamental concepts<br>to research ideas.</h2><p>A growing, organized notebook of physical intuition, mathematical derivations, literature notes, and computational techniques. Built to connect ideas rather than simply collect articles.</p><a class="knowledge-link" href="/knowledge/">Browse the knowledge base <span>↗</span></a></div>
+    <div class="knowledge-features"><div><span>01</span><strong>Concepts & foundations</strong><small>Definitions, principles, and physical pictures</small></div><div><span>02</span><strong>Mathematical derivations</strong><small>Detailed calculations and useful identities</small></div><div><span>03</span><strong>Literature & connections</strong><small>Key papers, open questions, related topics</small></div><div><span>04</span><strong>Computational methods</strong><small>Numerical tools and reproducible workflows</small></div></div>
   </section>
+
   <section class="home-section latest-section">
-    <div class="section-heading"><div><span class="section-kicker">03 / LATEST</span><h2>Recent notes</h2></div><a href="/archives/">All notes <span>→</span></a></div>
-    <p class="section-intro">New articles and research notes appear below as the knowledge base grows.</p>
+    <div class="section-heading"><div><span class="section-kicker">03 / LATEST WRITING</span><h2>Notes and ongoing learning</h2></div><a href="/archives/">Browse all notes <span>→</span></a></div>
+    <p class="section-intro">The latest articles are listed below. Each note is part of an evolving effort to build a connected understanding of theoretical physics.</p>
+  </section>
+
+  <section class="home-about">
+    <div><span class="section-kicker">A LITTLE ABOUT THIS SITE</span><h2>A workspace for curiosity.</h2></div>
+    <p>This website is both an academic profile and a long-term research notebook. It brings together research interests, published work, technical notes, and ideas developed along the way.</p>
+    <a href="/about/">More about me <span>→</span></a>
   </section>
 </div>
