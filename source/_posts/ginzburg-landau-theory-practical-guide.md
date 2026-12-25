@@ -46,23 +46,23 @@ The resulting theory is an **effective free-energy functional**, not a microscop
 
 For a spatially uniform real order parameter $\phi$, the simplest expansion is
 
-$
+$$
 f(\phi)=f_0+a(T)\phi^2+\frac{b}{2}\phi^4+\frac{c}{3}\phi^6+\cdots.
-$
+$$
 
 For a continuous transition, take $a(T)=a_0(T-T_c)$, with $a_0>0$, and $b>0$. The equilibrium state minimizes $f$:
 
-$
+$$
 \frac{\partial f}{\partial\phi}
 =2a\phi+2b\phi^3=0.
-$
+$$
 
 Thus
 
-$
+$$
 \phi=0,\qquad
 \phi^2=-\frac{a}{b}\quad(a<0).
-$
+$$
 
 The order parameter grows continuously below $T_c$, with mean-field scaling $\phi\propto (T_c-T)^{1/2}$. The sixth-order term is not needed when $b>0$, but it becomes essential when the quartic coefficient vanishes or turns negative. In the latter case, a stable expansion requires a positive higher-order term and the transition can become first order.
 
@@ -72,9 +72,9 @@ The order parameter grows continuously below $T_c$, with mean-field scaling $\ph
 
 If the normal state is invariant under $\phi\to-\phi$, odd powers are forbidden. For a complex superconducting order parameter, gauge invariance under
 
-$
+$$
 \psi(\mathbf r)\rightarrow e^{i\chi}\psi(\mathbf r)
-$
+$$
 
 for a constant phase $\chi$ forbids terms such as $\psi$, $\psi^2$, or $\psi^3$ in a single-component free energy. The lowest local invariants are $|\psi|^2$, $|\psi|^4$, and so on.
 
@@ -88,7 +88,7 @@ This is the first rule for constructing a GL theory:
 
 For a charged superconducting condensate, a standard SI-unit convention is
 
-$
+$$
 \begin{aligned}
 F[\psi,\mathbf A]=F_n+\int d^dr\bigg[
 &\alpha(T)|\psi|^2+\frac{\beta}{2}|\psi|^4\\
@@ -96,7 +96,7 @@ F[\psi,\mathbf A]=F_n+\int d^dr\bigg[
 +\frac{|\mathbf B|^2}{2\mu_0}
 \bigg],
 \end{aligned}
-$
+$$
 
 where
 
@@ -110,16 +110,16 @@ where
 
 The covariant derivative is
 
-$
+$$
 \mathbf D=\boldsymbol\nabla-\frac{iq_*}{\hbar}\mathbf A.
-$
+$$
 
 Under a local gauge transformation,
 
-$
+$$
 \psi\to e^{iq_*\Lambda/\hbar}\psi,\qquad
 \mathbf A\to\mathbf A+\boldsymbol\nabla\Lambda,
-$
+$$
 
 the combination $\mathbf D\psi$ transforms in the same way as $\psi$, so the gradient energy is gauge invariant.
 
@@ -129,32 +129,32 @@ Different books absorb factors of $\hbar$, $2m$, or the order-parameter normaliz
 
 Set $\mathbf A=0$ and assume $\psi$ is uniform. Then
 
-$
+$$
 f_s-f_n=\alpha|\psi|^2+\frac{\beta}{2}|\psi|^4.
-$
+$$
 
 Minimizing with respect to $\psi^*$,
 
-$
+$$
 \frac{\partial f}{\partial\psi^*}
 =\alpha\psi+\beta|\psi|^2\psi=0.
-$
+$$
 
 The equilibrium solution is
 
-$
+$$
 |\psi_0|^2=
 \begin{cases}
 0,&\alpha>0,\\
 -\alpha/\beta,&\alpha<0.
 \end{cases}
-$
+$$
 
 The free-energy difference below $T_c$ is
 
-$
+$$
 f_s-f_n=-\frac{\alpha^2}{2\beta}.
-$
+$$
 
 This gives a useful consistency check for numerical work: if a fitted quartic GL model predicts a lower-energy superconducting state, its minimum should reproduce the directly calculated condensation energy within the range where the expansion is valid.
 
@@ -162,39 +162,39 @@ This gives a useful consistency check for numerical work: if a fitted quartic GL
 
 For a spatially varying order parameter, the equilibrium field is obtained from the functional derivative
 
-$
+$$
 \frac{\delta F}{\delta\psi^*(\mathbf r)}=0.
-$
+$$
 
 For the convention above, this gives
 
-$
+$$
 \boxed{
 \alpha\psi+\beta|\psi|^2\psi-K\mathbf D^2\psi=0.
 }
-$
+$$
 
 This is the first GL equation. The variation is with respect to $\psi^*$, treating $\psi$ and $\psi^*$ as independent variables during the calculus of variations.
 
 A useful derivation identity is
 
-$
+$$
 \delta\int d^dr\,K(D_i\psi)^*(D_i\psi)
 \quad\Longrightarrow\quad
 -KD_iD_i\psi,
-$
+$$
 
 after integration by parts and omission of the boundary term under appropriate boundary conditions.
 
 The second GL equation follows by varying the vector potential. With the convention used here, the superconducting current is
 
-$
+$$
 \boxed{
 \mathbf j_s=
 \frac{2Kq_*}{\hbar}\,
 \operatorname{Im}\!\left[\psi^*\mathbf D\psi\right].
 }
-$
+$$
 
 Combining this current with Maxwell's equation gives the electromagnetic response of the condensate. Always keep the sign of $q_*$ consistent with the definition of $\mathbf D$.
 
@@ -202,22 +202,22 @@ Combining this current with Maxwell's equation gives the electromagnetic respons
 
 Linearize the GL equation around the normal state and set $\mathbf A=0$. The scale over which the order parameter recovers from a perturbation is the coherence length,
 
-$
+$$
 \xi=\sqrt{\frac{K}{|\alpha|}}.
-$
+$$
 
 For a uniform condensate, the current response is proportional to $-\mathbf A$, giving the London penetration depth. With the present normalization,
 
-$
+$$
 \lambda^{-2}=
 \frac{2\mu_0Kq_*^2}{\hbar^2}|\psi_0|^2.
-$
+$$
 
 The dimensionless GL parameter is
 
-$
+$$
 \kappa=\frac{\lambda}{\xi}.
-$
+$$
 
 In the conventional isotropic single-component theory, the boundary between type-I and type-II behavior is $\kappa=1/\sqrt{2}$. The two length scales have different physical meanings: $\xi$ controls recovery of the condensate amplitude, whereas $\lambda$ controls magnetic-field screening.
 
@@ -227,9 +227,9 @@ In the conventional isotropic single-component theory, the boundary between type
 
 The bulk GL equation is not a complete boundary-value problem until boundary conditions are specified. If the surface does not break pairs and there is no surface contribution, a common natural boundary condition is
 
-$
+$$
 \mathbf n\cdot\mathbf D\psi=0,
-$
+$$
 
 where $\mathbf n$ is the surface normal. Pair-breaking surfaces, interfaces, and proximity-coupled systems require more general boundary terms and boundary conditions. Do not impose a bulk boundary condition blindly in a finite geometry.
 
@@ -239,9 +239,9 @@ Many important superconductors cannot be described by one complex scalar. Severa
 
 Write
 
-$
+$$
 \boldsymbol\eta=(\eta_1,\eta_2,\ldots,\eta_N)^T.
-$
+$$
 
 The components may represent basis functions of a pairing representation, distinct pairing channels, or a set of low-energy collective fields. These interpretations are not interchangeable: their transformation laws must be stated explicitly.
 
@@ -249,25 +249,25 @@ The components may represent basis functions of a pairing representation, distin
 
 A general local expansion has the form
 
-$
+$$
 F=\int d^dr\left[
 f_2(\boldsymbol\eta)+f_4(\boldsymbol\eta)
 +f_{\mathrm{grad}}(\boldsymbol\eta)+\cdots
 \right].
-$
+$$
 
 The quadratic term is
 
-$
+$$
 f_2=\boldsymbol\eta^\dagger A(T)\boldsymbol\eta,
-$
+$$
 
 where $A$ is a Hermitian matrix constrained by symmetry. The quartic term is a sum of all independent fourth-order invariants allowed by the symmetry. The gradient sector takes the general form
 
-$
+$$
 f_{\mathrm{grad}}=
 K^{ij}_{ab}(D_i\eta_a)^*(D_j\eta_b),
-$
+$$
 
 with summation over component indices $a,b$ and spatial indices $i,j$. Crystal symmetry relates or forbids many entries of $K^{ij}_{ab}$.
 
@@ -285,16 +285,16 @@ For an unconventional superconductor, group theory is the systematic way to do t
 
 Consider a two-component complex order parameter $(\eta_x,\eta_y)$ with a symmetry that permits
 
-$
+$$
 f=\alpha S+\beta_1S^2+\beta_2|\eta_x^2+\eta_y^2|^2,
 \qquad S=|\eta_x|^2+|\eta_y|^2.
-$
+$$
 
 For fixed $S$, the last invariant satisfies
 
-$
+$$
 0\leq|\eta_x^2+\eta_y^2|^2\leq S^2.
-$
+$$
 
 - If $\beta_2>0$, the energy is minimized by $\eta_y=\pm i\eta_x$, for which $\eta_x^2+\eta_y^2=0$. This is a chiral combination and generally breaks time-reversal symmetry.
 - If $\beta_2<0$, the energy favors the largest possible value, achieved when the two components have a common phase up to a sign. This is a real, nematic-like combination in the appropriate representation.
@@ -307,10 +307,10 @@ For this quartic form to be bounded from below, one needs $\beta_1>0$ when $\bet
 
 For two components, write
 
-$
+$$
 \eta_1=|\eta_1|e^{i\theta_1},\qquad
 \eta_2=|\eta_2|e^{i\theta_2}.
-$
+$$
 
 The overall phase is coupled to the electromagnetic gauge field, while the relative phase $\theta_1-\theta_2$ is gauge invariant. Quartic or quadratic mixing terms can lock the relative phase. Fluctuations of the relative phase and of the relative amplitudes generate collective modes beyond the single-component amplitude and phase fluctuations.
 
@@ -320,11 +320,11 @@ This distinction is useful in multiband superconductivity: a multiband system do
 
 GL theory is not restricted to superconductivity. Suppose a system supports superconducting order $\psi$ and a second order parameter $\phi$, such as nematic, magnetic, charge-density-wave, or excitonic order. A simple coupled functional is
 
-$
+$$
 f=\alpha_\psi|\psi|^2+\frac{\beta_\psi}{2}|\psi|^4
 +\alpha_\phi\phi^2+\frac{\beta_\phi}{2}\phi^4
 +\gamma|\psi|^2\phi^2.
-$
+$$
 
 Here $\gamma$ controls the interaction between the two orders:
 
@@ -336,7 +336,7 @@ For the quartic potential to be bounded from below, one needs $\beta_\psi>0$, $\
 
 To determine the phase diagram, minimize with respect to the two amplitudes. Defining $x=|\psi|^2$ and $y=\phi^2$, the stationary equations are
 
-$
+$$
 \begin{pmatrix}
 \beta_\psi & \gamma\\
 \gamma & \beta_\phi
@@ -344,13 +344,13 @@ $
 \begin{pmatrix}x\\y\end{pmatrix}
 =-
 \begin{pmatrix}\alpha_\psi\\\alpha_\phi\end{pmatrix}.
-$
+$$
 
 The determinant
 
-$
+$$
 \Delta=\beta_\psi\beta_\phi-\gamma^2
-$
+$$
 
 helps classify the coexistence solution. A stationary solution is physically relevant only if $x\geq0$, $y\geq0$, the quartic form is stable, and the Hessian confirms a minimum. One must also compare its free energy with the pure-$\psi$, pure-$\phi$, and normal states.
 
@@ -364,14 +364,14 @@ This framework is useful for studying whether superconductivity competes or coex
 
 Suppose two pairing channels have complex amplitudes $\eta_s$ and $\eta_d$. A symmetry-allowed expansion may contain
 
-$
+$$
 \begin{aligned}
 f={}&\alpha_s|\eta_s|^2+\alpha_d|\eta_d|^2
 +\frac{\beta_s}{2}|\eta_s|^4+\frac{\beta_d}{2}|\eta_d|^4\\
 &+\beta_{sd}|\eta_s|^2|\eta_d|^2
 +\tilde\beta\left(\eta_s^{*2}\eta_d^2+\mathrm{c.c.}\right)+\cdots.
 \end{aligned}
-$
+$$
 
 The last term depends on the relative phase. Depending on its sign and the other coefficients, the state may favor a real combination such as $s+d$, or a complex combination such as $s+id$. A complex relative phase can break time-reversal symmetry even though each pure channel preserves it.
 
@@ -389,18 +389,18 @@ If the channels are well separated in quadratic mass, a one-component theory may
 
 For pair-density-wave or finite-momentum pairing, the order parameter can be expanded as
 
-$
+$$
 \Delta(\mathbf r)=\sum_a\eta_a(\mathbf r)e^{i\mathbf Q_a\cdot\mathbf r}.
-$
+$$
 
 The amplitudes $\eta_a$ vary slowly, while $\mathbf Q_a$ labels the candidate ordering wave vectors. Translation symmetry imposes momentum-selection rules on the GL invariants. For example, a term is allowed only when the total wave vector carried by its fields sums to a reciprocal lattice vector.
 
 The quadratic kernel often has the form
 
-$
+$$
 F_2=\sum_{\mathbf q}\Delta_{\mathbf q}^*
 \,\mathcal L^{-1}(\mathbf q)\,\Delta_{\mathbf q}.
-$
+$$
 
 The first instability occurs at the momentum where the lowest eigenvalue of $\mathcal L^{-1}(\mathbf q)$ reaches zero. If several symmetry-related wave vectors become soft together, the quartic terms decide whether the stable phase is single-$Q$, double-$Q$, or a more complex multi-$Q$ state.
 
@@ -414,19 +414,19 @@ Phenomenological GL theory determines the structure of the free energy, but not 
 
 Suppose an attractive interaction is decomposed into candidate pairing channels,
 
-$
+$$
 H_{\mathrm{int}}=-\sum_{ab}V_{ab}P_a^\dagger P_b,
-$
+$$
 
 where $P_a$ is a Cooper-pair operator with a specified form factor, orbital structure, spin or pseudospin structure, and possibly band indices. Introducing Hubbard–Stratonovich fields $\Delta_a$ gives a functional integral over the pairing fields and fermions.
 
 After integrating out the fermions, one obtains an effective action or thermodynamic potential,
 
-$
+$$
 S_{\mathrm{eff}}[\boldsymbol\Delta]
 =S_{\mathrm{pair}}[\boldsymbol\Delta]
 -\operatorname{Tr}\ln G^{-1}[\boldsymbol\Delta],
-$
+$$
 
 up to convention-dependent factors associated with Nambu doubling and the normalization of the functional integral.
 
@@ -436,37 +436,37 @@ For a static equilibrium problem, the corresponding effective free energy is the
 
 Expanding around the normal state gives
 
-$
+$$
 F_{\mathrm{eff}}=F_n+
 \sum_{ab,\mathbf q}
 \Delta_a^*(\mathbf q)
 \,\mathcal L^{-1}_{ab}(\mathbf q,T)\,
 \Delta_b(\mathbf q)
 +F_4+\cdots.
-$
+$$
 
 A common convention is
 
-$
+$$
 \mathcal L^{-1}_{ab}(\mathbf q,T)
 =(V^{-1})_{ab}-\Pi_{ab}(\mathbf q,T),
-$
+$$
 
 where $\Pi_{ab}$ is the pair-susceptibility matrix. The exact sign and prefactors depend on the definition of $V$, $P_a$, and $\Pi$, but the physical criterion is invariant:
 
-$
+$$
 \boxed{\text{The normal state becomes unstable when the lowest eigenvalue of }
 \mathcal L^{-1}(\mathbf q,T)\text{ reaches zero.}}
-$
+$$
 
 At zero momentum, the eigenvector of the softest eigenvalue identifies the leading linearized pairing combination. If two eigenvalues become small at comparable temperatures, both modes may need to be retained in the GL theory.
 
 Expand the soft eigenvalue at small momentum:
 
-$
+$$
 \lambda_{\min}(\mathbf q,T)
 \simeq a(T)+K_{ij}q_iq_j+\cdots.
-$
+$$
 
 This gives the quadratic GL coefficient and the leading gradient stiffness, provided the expansion is analytic and the relevant mode is isolated. If the minimum occurs at nonzero $\mathbf Q$, expand around that momentum instead.
 
@@ -498,11 +498,11 @@ A robust fit should use several amplitudes and phases, not only a single ray in 
 
 For example, write a two-component fit as
 
-$
+$$
 f=\alpha_1x+\alpha_2y+\frac{\beta_1}{2}x^2
 +\frac{\beta_2}{2}y^2+\beta_{12}xy
 +2\gamma xy\cos(2\theta),
-$
+$$
 
 where $x=|\eta_1|^2$, $y=|\eta_2|^2$, and $\theta=\arg\eta_2-\arg\eta_1$. For equal magnitudes, the real configuration $\theta=0$ and the chiral configuration $\theta=\pi/2$ give opposite signs for the phase-sensitive contribution. Their energy difference isolates $\gamma$, while comparisons with the single-component configurations determine the self- and amplitude cross-couplings. This is a useful way to design numerical trial states so that each independent GL coefficient is identifiable.
 
@@ -510,18 +510,18 @@ where $x=|\eta_1|^2$, $y=|\eta_2|^2$, and $\theta=\arg\eta_2-\arg\eta_1$. For eq
 
 In multiband or Kramers-degenerate systems, the pairing field can be a matrix in orbital, band, spin, or pseudospin space. A useful general starting point is
 
-$
+$$
 \widehat\Delta(\mathbf k)=\sum_a\eta_a\,\widehat\Gamma_a(\mathbf k),
-$
+$$
 
 where $\widehat\Gamma_a(\mathbf k)$ are basis matrices for pairing channels and $\eta_a$ are their complex amplitudes.
 
 The channel basis must respect Fermi antisymmetry,
 
-$
+$$
 \widehat\Delta(\mathbf k)
 =-\widehat\Delta^T(-\mathbf k),
-$
+$$
 
 in a consistent basis convention. In a degenerate subspace, a basis change can mix the internal components; intermediate matrix elements and component labels must therefore be handled covariantly.
 
@@ -557,9 +557,9 @@ The static GL free energy $F[\eta]$ is a thermodynamic functional. Its global mi
 
 The effective action contains space- and imaginary-time-dependent fields,
 
-$
+$$
 S_{\mathrm{eff}}[\eta(\mathbf r,\tau)].
-$
+$$
 
 For a static configuration in thermal equilibrium, the Euclidean action is related to the free energy by a factor of inverse temperature, $S_E=\beta F$, with $\beta=1/(k_BT)$, under the usual convention. Frequency-dependent terms encode dynamics and cannot generally be inferred from the static free energy alone.
 
@@ -659,18 +659,18 @@ Always distinguish a symmetry-based phenomenological functional from coefficient
 
 Suppose the quadratic free energy is
 
-$
+$$
 F_2=\alpha_s(T)|\eta_s|^2+\alpha_d(T)|\eta_d|^2.
-$
+$$
 
 If $\alpha_s$ reaches zero at a higher temperature, the $s$-channel is the first instability. This does **not** prove that the low-temperature state is purely $s$-wave. To answer that, retain the quartic terms:
 
-$
+$$
 F_4=\frac{\beta_s}{2}|\eta_s|^4
 +\frac{\beta_d}{2}|\eta_d|^4
 +\beta_{sd}|\eta_s|^2|\eta_d|^2
 +\tilde\beta(\eta_s^{*2}\eta_d^2+\mathrm{c.c.}).
-$
+$$
 
 Then determine whether $\eta_d$ appears below a second transition, whether the relative phase is real or complex, and whether the mixed solution is globally stable.
 
@@ -744,7 +744,7 @@ These references provide complementary viewpoints: the original phenomenological
 
 GL theory is best used as a **bridge between symmetry, microscopic instability, and observable consequences**:
 
-$
+$$
 \boxed{
 \text{symmetry}
 \;\longrightarrow\;
@@ -756,6 +756,6 @@ $
 \;\longrightarrow\;
 \text{physical predictions}.
 }
-$
+$$
 
 For practical research, the decisive step is often not solving the GL equations. It is choosing the correct order-parameter space, retaining all relevant soft modes, and calculating the couplings that select the phase. Once those choices are made carefully, GL theory becomes a systematic tool for turning a microscopic model into a phase diagram and a set of testable predictions.
