@@ -1,0 +1,134 @@
+# Butterfly theme configuration
+# Documentation: https://butterfly.js.org/
+
+color:
+  theme_color: "#2563eb"
+
+index_img: ""
+default_top_img: ""
+avatar:
+  img: ""
+
+nav:
+  logo:
+  display_title: true
+  fixed: true
+
+menu:
+  Home: /
+  Physics Notes: /categories/physics-notes/ || fas fa-book-open
+  Research: /categories/research/ || fas fa-atom
+  Computing: /categories/computing/ || fas fa-code
+  About: /about/ || fas fa-user
+
+social:
+  fas fa-envelope: mailto:
+  fab fa-github: https://github.com/junsongsun
+
+favicon: /img/favicon.png
+
+footer:
+  owner:
+    enable: true
+    since: 2026
+  custom_text: "A personal knowledge base for learning, research, and ideas."
+  copyright: true
+
+display:
+  post בד: false
+  article:
+    share: false
+
+index_layout:
+  index: 10
+
+aside:
+  enable: true
+  hide: false
+  button: true
+  mobile: true
+  position: right
+  card_author:
+    enable: true
+    description: "Postdoc, Yang Group. Interested in quantum geometry, superconductivity, and non-Hermitian physics."
+    button:
+      enable: true
+      icon: fab fa-github
+      text: GitHub
+      link: https://github.com/junsongsun
+  card_announcement:
+    enable: true
+    content: "Welcome! This site is a growing collection of physics notes and research-related resources."
+  card_recent_post:
+    enable: true
+    limit: 5
+  card_categories:
+    enable: true
+    limit: 8
+  card_tags:
+    enable: true
+    limit: 20
+  card_archives:
+    enable: true
+    type: monthly
+    format: MMMM YYYY
+    order: -1
+    limit: 8
+  card_webinfo:
+    enable: true
+
+post_meta:
+  page:
+    date_type: created
+    date_format: date
+    categories: true
+    tags: true
+
+wordcount:
+  enable: false
+
+toc:
+  post: true
+  page: false
+  number: true
+  expand: true
+  style_simple: false
+
+code_blocks:
+  theme: mac
+  macStyle: true
+  height_limit: false
+  word_wrap: true
+  copy: true
+  language:
+    enable: true
+    default: ""
+  line_number: true
+
+math:
+  katex:
+    enable: true
+    copy_tex: true
+  mathjax:
+    enable: false
+    per_page: true
+
+search:
+  use: local_search
+  placeholder: Search physics notes...
+  local_search:
+    enable: true
+    CDN:
+
+lazyload:
+  enable: true
+  field: site
+  placeholder:
+
+pjax:
+  enable: false
+
+inject:
+  head:
+    - <link rel="stylesheet" href="/css/custom.css">
+  bottom: []
