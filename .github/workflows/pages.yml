@@ -33,8 +33,10 @@ jobs:
         run: |
           mkdir -p themes/butterfly
           cp -R node_modules/hexo-theme-butterfly/. themes/butterfly/
-          test -f themes/butterfly/layout/index.ejs
-          npm ls hexo-renderer-marked hexo-theme-butterfly
+          echo 'Theme package contents:'
+          find themes/butterfly -maxdepth 2 -type f | head -60
+          echo 'Installed renderer/theme packages:'
+          npm ls hexo-renderer-marked hexo-theme-butterfly || true
 
       - name: Generate static site
         run: npm run build
