@@ -99,10 +99,12 @@ async function build() {
     'js/main.js',
     '2026/12/25/quantum-geometry-roadmap/index.html',
     '2026/12/25/non-hermitian-physics-roadmap/index.html',
+    '2026/12/25/ginzburg-landau-theory-practical-guide/index.html',
     'about/index.html'
   ];
   const missingFiles = requiredFiles.filter(file => !fs.existsSync(path.join(publicDir, file)));
   const postHtml = fs.readFileSync(path.join(publicDir, requiredFiles[2]), 'utf8');
+  const glHtml = fs.readFileSync(path.join(publicDir, requiredFiles[4]), 'utf8');
   const lowerHtml = html.toLowerCase();
 
   const checks = {
@@ -119,6 +121,9 @@ async function build() {
     hasResearchPostOnHome: html.includes('A Roadmap to Quantum Geometry'),
     articleBytes: Buffer.byteLength(postHtml),
     articleHasContent: postHtml.includes('Quantum geometry describes how quantum states change'),
+    glArticleBytes: Buffer.byteLength(glHtml),
+    glArticleHasContent: glHtml.includes('Ginzburg') && glHtml.includes('microscopic') && glHtml.includes('pair susceptibility'),
+    glArticleHasPracticalWorkflow: glHtml.includes('Turning a research question into a GL calculation'),
     missingFiles
   };
   console.log('SITE_CHECK', JSON.stringify(checks));
@@ -137,6 +142,9 @@ async function build() {
     !checks.hasResearchPostOnHome ||
     checks.articleBytes < 3000 ||
     !checks.articleHasContent ||
+    checks.glArticleBytes < 10000 ||
+    !checks.glArticleHasContent ||
+    !checks.glArticleHasPracticalWorkflow ||
     missingFiles.length
   ) {
     throw new Error('Generated site failed structural/content validation; refusing to deploy.');
