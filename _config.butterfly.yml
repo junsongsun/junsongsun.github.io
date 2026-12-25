@@ -131,5 +131,5 @@ pjax:
 
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css?v=20261225-4">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261225-5">
   bottom: []
