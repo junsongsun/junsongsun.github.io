@@ -120,15 +120,6 @@ async function build() {
     });
     const normalizedDisplayMathCount =
       (articleHtml.match(/class="gl-display-math"/g) || []).length;
-    const firstDisplayDelimiter = articleHtml.indexOf(mathDelimiter);
-    console.log('MATH_SAMPLE', JSON.stringify({
-      file: relativeFile,
-      firstDisplayDelimiter,
-      snippet: firstDisplayDelimiter >= 0 ?
-        articleHtml.slice(Math.max(0, firstDisplayDelimiter - 220), firstDisplayDelimiter + 900) : 'NO_DISPLAY_DELIMITER',
-      paragraphCount: (articleHtml.match(/<p/g) || []).length,
-      dollarCount: (articleHtml.match(/\\$\\$/g) || []).length
-    }));
     console.log('MATH_CHECK', JSON.stringify({
       file: relativeFile,
       normalizedDisplayMathCount,
