@@ -107,12 +107,23 @@ async function build() {
     let articleHtml = fs.readFileSync(articlePath, 'utf8');
 
     // Marked emits display equations as paragraph text separated by <br>.
-    // Normalize each block into one plain-text container so MathJax can parse
-    // the complete TeX expression rather than encountering HTML break nodes.
-    articleHtml = articleHtml.replace(/<p>\\s*\\$\\$([\\s\\S]*?)\\$\\$\\s*<\\/p>/gi, (_match, equation) => {
-      const tex = equation.replace(/<br\\s*\\/?>/gi, '\\n');
-      return '<div class="gl-display-math">$' + tex + '$</div>';
-    });
+    // Convert each equation into a single TeX text node before MathJax runs.
+    const mathDelimiter = String.fromCharCode(36, 36);
+    const mathOpen = '<p>' + mathDelimiter + '<br>';
+    const mathClose = '<br>' + mathDelimiter + '</p>';
+    let mathStart = articleHtml.indexOf(mathOpen);
+    while (mathStart >= 0) {
+      const mathEnd = articleHtml.indexOf(mathClose, mathStart + mathOpen.length);
+      if (mathEnd < 0) break;
+      const tex = articleHtml
+        .slice(mathStart + mathOpen.length, mathEnd)
+        .split('<br>').join('\n');
+      const normalized = '<div class="gl-display-math">' + mathDelimiter + '\n' +
+        tex + '\n' + mathDelimiter + '</div>';
+      articleHtml = articleHtml.slice(0, mathStart) + normalized +
+        articleHtml.slice(mathEnd + mathClose.length);
+      mathStart = articleHtml.indexOf(mathOpen, mathStart + normalized.length);
+    }
 
     const headEnd = articleHtml.indexOf('</head>');
     if (headEnd < 0) throw new Error('Missing head element in ' + relativeFile);
