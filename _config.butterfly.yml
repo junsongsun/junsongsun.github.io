@@ -35,7 +35,9 @@ footer:
   copyright: true
 
 display:
-  post בד: false
+  post:
+    meta:
+      date_type: created
   article:
     share: false
 
