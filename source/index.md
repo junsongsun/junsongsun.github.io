@@ -1,24 +1,8 @@
 ---
 title: Home
 date: 2026-12-25 09:00:00
+description: A research homepage on quantum geometry, superconductivity, non-Hermitian physics, and many-body quantum matter.
 ---
-
-<link rel="stylesheet" href="/css/custom.css?v=20261225-6">
-
-<script>
-(function () {
-  function markLandingPage() {
-    if (document.querySelector('.research-home')) {
-      document.body.classList.add('home-landing');
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', markLandingPage);
-  } else {
-    markLandingPage();
-  }
-})();
-</script>
 
 <div class="research-home">
   <section class="research-hero-v2">
