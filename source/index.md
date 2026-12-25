@@ -62,7 +62,21 @@ body:has(.research-home) .research-home { max-width: 1160px; margin: 0 auto; }
 
   <section class="home-section latest-section">
     <div class="section-heading"><div><span class="section-kicker">03 / LATEST WRITING</span><h2>Notes and ongoing learning</h2></div><a href="/archives/">Browse all notes <span>→</span></a></div>
-    <p class="section-intro">The latest articles are listed below. Each note is part of an evolving effort to build a connected understanding of theoretical physics.</p>
+    <p class="section-intro">A growing collection of concise roadmaps and technical notes. Each article is designed to connect formal ideas with their physical meaning.</p>
+    <div class="latest-grid">
+      <a class="latest-card" href="/2026/12/25/quantum-geometry-roadmap/">
+        <span class="latest-type">FOUNDATIONS · READING ROADMAP</span>
+        <h3>A Roadmap to Quantum Geometry</h3>
+        <p>Berry phase, quantum metric, the quantum geometric tensor, and their role in condensed matter physics.</p>
+        <span class="latest-more">Read the note <b>↗</b></span>
+      </a>
+      <a class="latest-card" href="/2026/12/25/non-hermitian-physics-roadmap/">
+        <span class="latest-type">BAND THEORY · READING ROADMAP</span>
+        <h3>A Roadmap to Non-Hermitian Band Theory</h3>
+        <p>Biorthogonal states, the skin effect, generalized Brillouin zones, and non-Bloch geometry.</p>
+        <span class="latest-more">Read the note <b>↗</b></span>
+      </a>
+    </div>
   </section>
 
   <section class="home-about">
