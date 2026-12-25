@@ -71,7 +71,31 @@ async function build() {
 
   const publicDir = path.join(root, 'public');
   const indexPath = path.join(publicDir, 'index.html');
-  const html = fs.readFileSync(indexPath, 'utf8');
+  let html = fs.readFileSync(indexPath, 'utf8');
+
+  // Inject the landing-page stylesheet at the final HTML stage.
+  // Markdown body content is not a reliable place for <link> or <script> tags,
+  // and Butterfly's theme injection is not consistently emitted by this build.
+  const homepageCssHref = '/css/custom.css?v=20261225-7';
+  const homepageCssTag = '<link rel="stylesheet" href="' + homepageCssHref + '">';
+  if (!html.includes(homepageCssHref)) {
+    html = html.replace('</head>', homepageCssTag + '\\n</head>');
+  }
+
+  // Add a deterministic body class so homepage-only CSS does not depend on
+  // :has() support, script timing, or Butterfly's internal page wrappers.
+  html = html.replace(/<body([^>]*)>/i, (match, attributes) => {
+    if (/\\bclass=["'][^"']*home-landing/.test(attributes)) return match;
+    const classMatch = attributes.match(/\\bclass=["']([^"']*)["']/);
+    if (classMatch) {
+      const nextClass = classMatch[1] + ' home-landing';
+      return '<body' + attributes.replace(classMatch[0], 'class="' + nextClass + '">') + '>';
+    }
+    return '<body' + attributes + ' class="home-landing">';
+  });
+
+  fs.writeFileSync(indexPath, html, 'utf8');
+
   const requiredFiles = [
     'css/index.css',
     'js/main.js',
@@ -88,6 +112,12 @@ async function build() {
     hasHtmlDocument: lowerHtml.includes('<html') && lowerHtml.includes('</html>'),
     hasBody: lowerHtml.includes('<body') && lowerHtml.includes('</body>'),
     hasButterflyStylesheet: html.includes('css/index.css'),
+    hasCustomHomepageStylesheetInHead: html.slice(0, html.indexOf('</head>')).includes(homepageCssHref),
+    hasHomepageBodyClass: /<body[^>]*class=["'][^"']*home-landing/.test(html),
+    hasResearchHero: html.includes('research-hero-v2'),
+    hasResearchTopicCards: html.includes('research-card'),
+    hasKnowledgeSection: html.includes('home-knowledge'),
+    hasLatestNoteCards: html.includes('latest-card'),
     hasResearchPostOnHome: html.includes('A Roadmap to Quantum Geometry'),
     articleBytes: Buffer.byteLength(postHtml),
     articleHasContent: postHtml.includes('Quantum geometry describes how quantum states change'),
@@ -100,6 +130,12 @@ async function build() {
     !checks.hasHtmlDocument ||
     !checks.hasBody ||
     !checks.hasButterflyStylesheet ||
+    !checks.hasCustomHomepageStylesheetInHead ||
+    !checks.hasHomepageBodyClass ||
+    !checks.hasResearchHero ||
+    !checks.hasResearchTopicCards ||
+    !checks.hasKnowledgeSection ||
+    !checks.hasLatestNoteCards ||
     !checks.hasResearchPostOnHome ||
     checks.articleBytes < 3000 ||
     !checks.articleHasContent ||
