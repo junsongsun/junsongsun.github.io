@@ -18,9 +18,6 @@ function collectJavaScript(directory) {
 async function build() {
   await hexo.init();
 
-  // The instance initially resolves the default theme before the site's
-  // configured theme is available in this programmatic build. Rebind it
-  // explicitly and load its scripts just as Hexo does during initialization.
   hexo.config.theme = 'butterfly';
   hexo.theme_dir = path.join(root, 'themes', 'butterfly') + path.sep;
   hexo.theme_script_dir = path.join(hexo.theme_dir, 'scripts') + path.sep;
@@ -35,13 +32,8 @@ async function build() {
     layoutFiles: fs.readdirSync(path.join(hexo.theme_dir, 'layout'))
   }));
 
-  // Theme helpers such as getPageType are registered by these scripts.
-  // Because Butterfly was rebound after hexo.init(), Hexo did not discover
-  // them automatically; load every theme script explicitly.
   const themeScripts = collectJavaScript(hexo.theme_script_dir);
-  for (const script of themeScripts) {
-    await hexo.loadPlugin(script);
-  }
+  for (const script of themeScripts) await hexo.loadPlugin(script);
   console.log('THEME_SCRIPTS_LOADED', themeScripts.length);
 
   for (const name of [
@@ -57,26 +49,51 @@ async function build() {
   const views = hexo.theme.views || {};
   console.log('THEME_VIEWS', JSON.stringify(Object.keys(views)));
   if (!Object.keys(views).length) {
-    throw new Error('Butterfly theme views were not loaded; refusing to deploy an unthemed site.');
+    throw new Error('Butterfly theme views were not loaded; refusing to deploy.');
   }
-
   if (typeof hexo.extend.helper.get('getPageType') !== 'function') {
     throw new Error('Butterfly helper getPageType was not registered; refusing to deploy.');
   }
 
   await hexo.call('generate');
 
-  const indexPath = path.join(root, 'public', 'index.html');
+  const publicDir = path.join(root, 'public');
+  const indexPath = path.join(publicDir, 'index.html');
   const html = fs.readFileSync(indexPath, 'utf8');
-  if (!html.includes('<html') || html.length < 5000 || !html.includes('id="web_bg"')) {
-    throw new Error('Generated homepage failed the HTML/theme sanity check.');
-  }
-  console.log('SITE_CHECK', JSON.stringify({
+  const requiredFiles = [
+    'css/index.css',
+    'js/main.js',
+    '2026/12/25/quantum-geometry-roadmap/index.html',
+    '2026/12/25/non-hermitian-physics-roadmap/index.html',
+    'about/index.html'
+  ];
+  const missingFiles = requiredFiles.filter(file => !fs.existsSync(path.join(publicDir, file)));
+  const postHtml = fs.readFileSync(path.join(publicDir, requiredFiles[2]), 'utf8');
+
+  const checks = {
     homepageBytes: Buffer.byteLength(html),
-    hasHtml: html.includes('<html'),
-    hasButterflyAssets: html.includes('css') && html.includes('butterfly'),
-    hasThemeLayout: html.includes('id="web_bg"')
-  }));
+    hasHtmlDocument: /<html[\\s>]/i.test(html) && /<\\/html>/i.test(html),
+    hasBody: /<body[\\s>]/i.test(html) && /<\\/body>/i.test(html),
+    hasButterflyStylesheet: html.includes('css/index.css'),
+    hasResearchPostOnHome: html.includes('A Roadmap to Quantum Geometry'),
+    articleBytes: Buffer.byteLength(postHtml),
+    articleHasContent: postHtml.includes('Quantum geometry describes how quantum states change'),
+    missingFiles
+  };
+  console.log('SITE_CHECK', JSON.stringify(checks));
+
+  if (
+    checks.homepageBytes < 5000 ||
+    !checks.hasHtmlDocument ||
+    !checks.hasBody ||
+    !checks.hasButterflyStylesheet ||
+    !checks.hasResearchPostOnHome ||
+    checks.articleBytes < 3000 ||
+    !checks.articleHasContent ||
+    missingFiles.length
+  ) {
+    throw new Error('Generated site failed structural/content validation; refusing to deploy.');
+  }
 
   await hexo.exit();
 }
