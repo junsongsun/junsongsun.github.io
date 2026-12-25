@@ -14,7 +14,7 @@ tags:
 ---
 
 <div class="page-intro">
-  <span class="section-kicker">SUPERCODUCTIVITY / THEORY & PRACTICE</span>
+  <span class="section-kicker">SUPERCONDUCTIVITY / THEORY & PRACTICE</span>
   <h1>Ginzburg–Landau theory</h1>
   <p>A practical guide from symmetry principles and variational equations to microscopic coefficients, competing instabilities, multicomponent superconductivity, and research workflows.</p>
 </div>
