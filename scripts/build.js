@@ -108,11 +108,23 @@ async function build() {
     }
     let articleHtml = fs.readFileSync(articlePath, 'utf8');
 
-    // The two pairing-symmetry notes wrap every display equation in a raw
-    // HTML math block before Markdown rendering, preserving TeX line breaks.
-    // The older GL notes still need post-render normalization of Marked output.
+    // The pairing notes store TeX backslashes as HTML character references
+    // so Markdown cannot consume commands or row separators. Markdown still
+    // inserts paragraph and <br> tags inside these raw blocks; remove those
+    // tags to restore each equation as one continuous TeX text node.
     const isPairingArticle = relativeFile.includes('spin-singlet-triplet-unitary-pairing');
-    if (!isPairingArticle) {
+    if (isPairingArticle) {
+      const protectedMathPattern = /<div class="gl-display-math">([\s\S]*?)<\/div>/g;
+      articleHtml = articleHtml.replace(protectedMathPattern, (whole, inner) => {
+        const tex = inner
+          .replace(/<br\s*\/?>/gi, '\n')
+          .replace(/<\/p>\s*<p[^>]*>/gi, '\n')
+          .replace(/<\/?p[^>]*>/gi, '')
+          .replace(/<[^>]+>/g, '');
+        return '<div class="gl-display-math">' + tex.trim() + '</div>';
+      });
+    } else {
+      // The older GL notes still need post-render normalization of Marked output.
       const mathDelimiter = String.fromCharCode(36, 36);
       const displayMathPattern = /<p>\s*\$\$([\s\S]*?)\$\$\s*<\/p>/g;
       articleHtml = articleHtml.replace(displayMathPattern, (whole, tex) => {
@@ -164,20 +176,6 @@ async function build() {
   const glZhHead = glZhHtml.slice(0, glZhHtml.indexOf('</head>'));
   const pairingHead = pairingHtml.slice(0, pairingHtml.indexOf('</head>'));
   const pairingZhHead = pairingZhHtml.slice(0, pairingZhHtml.indexOf('</head>'));
-  const pairingMathDebug = (fileHtml) =>
-    [...fileHtml.matchAll(/<div class="gl-display-math">([\s\S]*?)<\/div>/g)]
-      .slice(0, 3)
-      .map((match) => ({
-        hasParagraphTag: /<\/?p\b/i.test(match[1]),
-        hasBreakTag: /<br\b/i.test(match[1]),
-        starts: match[1].slice(0, 450),
-        ends: match[1].slice(-120)
-      }));
-  console.log('PAIRING_MATH_DEBUG', JSON.stringify({
-    english: pairingMathDebug(pairingHtml),
-    chinese: pairingMathDebug(pairingZhHtml)
-  }));
-
   const lowerHtml = html.toLowerCase();
 
   const checks = {
@@ -212,8 +210,9 @@ async function build() {
     pairingArticleHasNormalizedDisplayMath: (() => {
       const blocks = [...pairingHtml.matchAll(/<div class="gl-display-math">([\s\S]*?)<\/div>/g)];
       return blocks.length === 34 && blocks.every((match) =>
-        match[1].trim().startsWith('$') && match[1].trim().endsWith('$') &&
-        !/<\/?p\b|<br\b/i.test(match[1]));
+        match[1].trim().startsWith('$$') && match[1].trim().endsWith('$$') &&
+        !/<[^>]+>/.test(match[1]) && match[1].includes('&#92;')) &&
+        blocks.some((match) => match[1].includes('&#92;&#92;'));
     })(),
     pairingArticleHasMathJax: pairingHead.includes('MathJax-script') && pairingHead.includes('mathjax@3.2.2'),
     pairingArticleHasLanguageSwitch: pairingHtml.includes('/zh/spin-singlet-triplet-unitary-pairing/'),
@@ -230,8 +229,9 @@ async function build() {
     pairingZhHasNormalizedDisplayMath: (() => {
       const blocks = [...pairingZhHtml.matchAll(/<div class="gl-display-math">([\s\S]*?)<\/div>/g)];
       return blocks.length === 35 && blocks.every((match) =>
-        match[1].trim().startsWith('$') && match[1].trim().endsWith('$') &&
-        !/<\/?p\b|<br\b/i.test(match[1]));
+        match[1].trim().startsWith('$$') && match[1].trim().endsWith('$$') &&
+        !/<[^>]+>/.test(match[1]) && match[1].includes('&#92;')) &&
+        blocks.some((match) => match[1].includes('&#92;&#92;'));
     })(),
     pairingZhHasMathJax: pairingZhHead.includes('MathJax-script') && pairingZhHead.includes('mathjax@3.2.2'),
     pairingZhHasLanguageSwitch: pairingZhHtml.includes('/2026/12/25/spin-singlet-triplet-unitary-pairing/'),
