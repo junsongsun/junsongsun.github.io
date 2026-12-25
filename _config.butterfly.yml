@@ -2,7 +2,7 @@
 # Documentation: https://butterfly.js.org/
 
 color:
-  theme_color: "#2563eb"
+  theme_color: "#315caa"
 
 index_img: ""
 default_top_img: ""
@@ -16,13 +16,11 @@ nav:
 
 menu:
   Home: /
-  Physics Notes: /categories/physics-notes/ || fas fa-book-open
-  Research: /categories/research/ || fas fa-atom
-  Computing: /categories/computing/ || fas fa-code
+  Research: /research/ || fas fa-atom
+  Knowledge Base: /knowledge/ || fas fa-book-open
   About: /about/ || fas fa-user
 
 social:
-  fas fa-envelope: mailto:
   fab fa-github: https://github.com/junsongsun
 
 favicon: /img/favicon.png
@@ -31,7 +29,7 @@ footer:
   owner:
     enable: true
     since: 2026
-  custom_text: "A personal knowledge base for learning, research, and ideas."
+  custom_text: "Research notes and knowledge in theoretical condensed matter physics."
   copyright: true
 
 display:
@@ -52,7 +50,7 @@ aside:
   position: right
   card_author:
     enable: true
-    description: "Postdoc, Yang Group. Interested in quantum geometry, superconductivity, and non-Hermitian physics."
+    description: "Postdoctoral researcher. Quantum geometry, superconductivity, and non-Hermitian physics."
     button:
       enable: true
       icon: fab fa-github
@@ -60,7 +58,7 @@ aside:
       link: https://github.com/junsongsun
   card_announcement:
     enable: true
-    content: "Welcome! This site is a growing collection of physics notes and research-related resources."
+    content: "An evolving notebook of concepts, derivations, and research literature."
   card_recent_post:
     enable: true
     limit: 5
@@ -117,7 +115,7 @@ math:
 
 search:
   use: local_search
-  placeholder: Search physics notes...
+  placeholder: Search research notes...
   local_search:
     enable: true
     CDN:
