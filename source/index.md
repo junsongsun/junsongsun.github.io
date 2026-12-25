@@ -21,6 +21,21 @@ body:has(.research-home) .research-home { max-width: 1160px; margin: 0 auto; }
 }
 </style>
 
+<script>
+(function () {
+  function markLandingPage() {
+    if (document.querySelector('.research-home')) {
+      document.body.classList.add('home-landing');
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', markLandingPage);
+  } else {
+    markLandingPage();
+  }
+})();
+</script>
+
 <div class="research-home">
   <section class="research-hero-v2">
     <div class="hero-copy">
