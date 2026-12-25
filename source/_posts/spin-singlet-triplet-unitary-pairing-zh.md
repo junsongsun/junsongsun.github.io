@@ -37,9 +37,9 @@ tags:
 <div class="gl-display-math">
 $$
 
-\Psi_{\mathbf k}=
-(c_{\mathbf k\uparrow},c_{\mathbf k\downarrow},
-c^\dagger_{-\mathbf k\uparrow},c^\dagger_{-\mathbf k\downarrow})^T,
+&#92;Psi_{&#92;mathbf k}=
+(c_{&#92;mathbf k&#92;uparrow},c_{&#92;mathbf k&#92;downarrow},
+c^&#92;dagger_{-&#92;mathbf k&#92;uparrow},c^&#92;dagger_{-&#92;mathbf k&#92;downarrow})^T,
 
 $$
 </div>
@@ -50,11 +50,11 @@ $$
 <div class="gl-display-math">
 $$
 
-\mathcal H_{\mathrm{BdG}}(\mathbf k)=
-\begin{pmatrix}
-h(\mathbf k) & \Delta(\mathbf k)\\
-\Delta^\dagger(\mathbf k) & -h^T(-\mathbf k)
-\end{pmatrix}.
+&#92;mathcal H_{&#92;mathrm{BdG}}(&#92;mathbf k)=
+&#92;begin{pmatrix}
+h(&#92;mathbf k) & &#92;Delta(&#92;mathbf k)&#92;&#92;
+&#92;Delta^&#92;dagger(&#92;mathbf k) & -h^T(-&#92;mathbf k)
+&#92;end{pmatrix}.
 
 $$
 </div>
@@ -65,10 +65,10 @@ $$
 <div class="gl-display-math">
 $$
 
-\mathcal H_{\mathrm{BdG}}(\mathbf k)
-\begin{pmatrix}u(\mathbf k)\\v(\mathbf k)\end{pmatrix}
-=E(\mathbf k)
-\begin{pmatrix}u(\mathbf k)\\v(\mathbf k)\end{pmatrix}.
+&#92;mathcal H_{&#92;mathrm{BdG}}(&#92;mathbf k)
+&#92;begin{pmatrix}u(&#92;mathbf k)&#92;&#92;v(&#92;mathbf k)&#92;end{pmatrix}
+=E(&#92;mathbf k)
+&#92;begin{pmatrix}u(&#92;mathbf k)&#92;&#92;v(&#92;mathbf k)&#92;end{pmatrix}.
 
 $$
 </div>
@@ -83,7 +83,7 @@ Cooper 对由两个费米子组成，交换两个电子的全部量子数后，�
 <div class="gl-display-math">
 $$
 
-\boxed{\Delta(\mathbf k)=-\Delta^T(-\mathbf k).}
+&#92;boxed{&#92;Delta(&#92;mathbf k)=-&#92;Delta^T(-&#92;mathbf k).}
 
 $$
 </div>
@@ -94,8 +94,8 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta_{\alpha a,\beta b}(\mathbf k,i\omega_n)
-=-\Delta_{\beta b,\alpha a}(-\mathbf k,-i\omega_n).
+&#92;Delta_{&#92;alpha a,&#92;beta b}(&#92;mathbf k,i&#92;omega_n)
+=-&#92;Delta_{&#92;beta b,&#92;alpha a}(-&#92;mathbf k,-i&#92;omega_n).
 
 $$
 </div>
@@ -110,9 +110,9 @@ $$
 <div class="gl-display-math">
 $$
 
-\boxed{\Delta(\mathbf k)=
-\left[\psi(\mathbf k)\sigma_0+
-\mathbf d(\mathbf k)\cdot\boldsymbol\sigma\right]i\sigma_y.}
+&#92;boxed{&#92;Delta(&#92;mathbf k)=
+&#92;left[&#92;psi(&#92;mathbf k)&#92;sigma_0+
+&#92;mathbf d(&#92;mathbf k)&#92;cdot&#92;boldsymbol&#92;sigma&#92;right]i&#92;sigma_y.}
 
 $$
 </div>
@@ -125,11 +125,11 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta=
-\begin{pmatrix}
--d_x+i d_y & \psi+d_z\\
--\psi+d_z & d_x+i d_y
-\end{pmatrix}.
+&#92;Delta=
+&#92;begin{pmatrix}
+-d_x+i d_y & &#92;psi+d_z&#92;&#92;
+-&#92;psi+d_z & d_x+i d_y
+&#92;end{pmatrix}.
 
 $$
 </div>
@@ -142,10 +142,10 @@ $$
 <div class="gl-display-math">
 $$
 
-|0,0\rangle=
-\frac{1}{\sqrt2}
-\left(|\uparrow\downarrow\rangle-
-|\downarrow\uparrow\rangle\right).
+|0,0&#92;rangle=
+&#92;frac{1}{&#92;sqrt2}
+&#92;left(|&#92;uparrow&#92;downarrow&#92;rangle-
+|&#92;downarrow&#92;uparrow&#92;rangle&#92;right).
 
 $$
 </div>
@@ -156,8 +156,8 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta_s(\mathbf k)=\psi(\mathbf k)i\sigma_y
-=\begin{pmatrix}0&\psi\\-\psi&0\end{pmatrix}.
+&#92;Delta_s(&#92;mathbf k)=&#92;psi(&#92;mathbf k)i&#92;sigma_y
+=&#92;begin{pmatrix}0&&#92;psi&#92;&#92;-&#92;psi&0&#92;end{pmatrix}.
 
 $$
 </div>
@@ -172,12 +172,12 @@ $$
 <div class="gl-display-math">
 $$
 
-\begin{aligned}
-|1,1\rangle&=|\uparrow\uparrow\rangle,\\
-|1,0\rangle&=\frac{1}{\sqrt2}
-\left(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle\right),\\
-|1,-1\rangle&=|\downarrow\downarrow\rangle.
-\end{aligned}
+&#92;begin{aligned}
+|1,1&#92;rangle&=|&#92;uparrow&#92;uparrow&#92;rangle,&#92;&#92;
+|1,0&#92;rangle&=&#92;frac{1}{&#92;sqrt2}
+&#92;left(|&#92;uparrow&#92;downarrow&#92;rangle+|&#92;downarrow&#92;uparrow&#92;rangle&#92;right),&#92;&#92;
+|1,-1&#92;rangle&=|&#92;downarrow&#92;downarrow&#92;rangle.
+&#92;end{aligned}
 
 $$
 </div>
@@ -196,8 +196,8 @@ $$
 <div class="gl-display-math">
 $$
 
-\boxed{\Delta(\mathbf k)\Delta^\dagger(\mathbf k)
-=D(\mathbf k)\sigma_0,\qquad D(\mathbf k)\geq0,}
+&#92;boxed{&#92;Delta(&#92;mathbf k)&#92;Delta^&#92;dagger(&#92;mathbf k)
+=D(&#92;mathbf k)&#92;sigma_0,&#92;qquad D(&#92;mathbf k)&#92;geq0,}
 
 $$
 </div>
@@ -214,7 +214,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta_s=\psi i\sigma_y,
+&#92;Delta_s=&#92;psi i&#92;sigma_y,
 
 $$
 </div>
@@ -225,8 +225,8 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta_s\Delta_s^\dagger
-=|\psi|^2\sigma_0.
+&#92;Delta_s&#92;Delta_s^&#92;dagger
+=|&#92;psi|^2&#92;sigma_0.
 
 $$
 </div>
@@ -241,7 +241,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta_t=(\mathbf d\cdot\boldsymbol\sigma)i\sigma_y.
+&#92;Delta_t=(&#92;mathbf d&#92;cdot&#92;boldsymbol&#92;sigma)i&#92;sigma_y.
 
 $$
 </div>
@@ -252,10 +252,10 @@ $$
 <div class="gl-display-math">
 $$
 
-(\mathbf a\cdot\boldsymbol\sigma)
-(\mathbf b\cdot\boldsymbol\sigma)
-=(\mathbf a\cdot\mathbf b)\sigma_0
-+i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma,
+(&#92;mathbf a&#92;cdot&#92;boldsymbol&#92;sigma)
+(&#92;mathbf b&#92;cdot&#92;boldsymbol&#92;sigma)
+=(&#92;mathbf a&#92;cdot&#92;mathbf b)&#92;sigma_0
++i(&#92;mathbf a&#92;times&#92;mathbf b)&#92;cdot&#92;boldsymbol&#92;sigma,
 
 $$
 </div>
@@ -266,9 +266,9 @@ $$
 <div class="gl-display-math">
 $$
 
-\boxed{\Delta_t\Delta_t^\dagger
-=|\mathbf d|^2\sigma_0+
-i(\mathbf d\times\mathbf d^*)\cdot\boldsymbol\sigma.}
+&#92;boxed{&#92;Delta_t&#92;Delta_t^&#92;dagger
+=|&#92;mathbf d|^2&#92;sigma_0+
+i(&#92;mathbf d&#92;times&#92;mathbf d^*)&#92;cdot&#92;boldsymbol&#92;sigma.}
 
 $$
 </div>
@@ -279,8 +279,8 @@ $$
 <div class="gl-display-math">
 $$
 
-\boxed{\mathbf q(\mathbf k)=
-i\,\mathbf d(\mathbf k)\times\mathbf d^*(\mathbf k).}
+&#92;boxed{&#92;mathbf q(&#92;mathbf k)=
+i&#92;,&#92;mathbf d(&#92;mathbf k)&#92;times&#92;mathbf d^*(&#92;mathbf k).}
 
 $$
 </div>
@@ -291,10 +291,10 @@ $$
 <div class="gl-display-math">
 $$
 
-\begin{aligned}
-\text{幺正三重态：}\quad&\mathbf q=0,\\
-\text{非幺正三重态：}\quad&\mathbf q\neq0.
-\end{aligned}
+&#92;begin{aligned}
+&#92;text{幺正三重态：}&#92;quad&&#92;mathbf q=0,&#92;&#92;
+&#92;text{非幺正三重态：}&#92;quad&&#92;mathbf q&#92;neq0.
+&#92;end{aligned}
 
 $$
 </div>
@@ -313,8 +313,8 @@ $$
 <div class="gl-display-math">
 $$
 
-\mathbf d(\mathbf k)=
-\Delta_0(\sin k_x+i\sin k_y)\,\hat{\mathbf z}.
+&#92;mathbf d(&#92;mathbf k)=
+&#92;Delta_0(&#92;sin k_x+i&#92;sin k_y)&#92;,&#92;hat{&#92;mathbf z}.
 
 $$
 </div>
@@ -325,7 +325,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\text{幺正}\;\not\Rightarrow\;\text{时间反演不变}.
+&#92;text{幺正}&#92;;&#92;not&#92;Rightarrow&#92;;&#92;text{时间反演不变}.
 
 $$
 </div>
@@ -336,8 +336,8 @@ $$
 <div class="gl-display-math">
 $$
 
-\mathbf d(\mathbf k)=
-\frac{\Delta_0 f(\mathbf k)}{\sqrt2}(1,i,0),
+&#92;mathbf d(&#92;mathbf k)=
+&#92;frac{&#92;Delta_0 f(&#92;mathbf k)}{&#92;sqrt2}(1,i,0),
 
 $$
 </div>
@@ -348,9 +348,9 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta_{\uparrow\uparrow}
-=-d_x+i d_y=-\sqrt2\Delta_0 f,\qquad
-\Delta_{\downarrow\downarrow}
+&#92;Delta_{&#92;uparrow&#92;uparrow}
+=-d_x+i d_y=-&#92;sqrt2&#92;Delta_0 f,&#92;qquad
+&#92;Delta_{&#92;downarrow&#92;downarrow}
 =d_x+i d_y=0.
 
 $$
@@ -372,7 +372,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta=(\psi\sigma_0+\mathbf d\cdot\boldsymbol\sigma)i\sigma_y,
+&#92;Delta=(&#92;psi&#92;sigma_0+&#92;mathbf d&#92;cdot&#92;boldsymbol&#92;sigma)i&#92;sigma_y,
 
 $$
 </div>
@@ -383,11 +383,11 @@ $$
 <div class="gl-display-math">
 $$
 
-\boxed{
-\Delta\Delta^\dagger=
-(|\psi|^2+|\mathbf d|^2)\sigma_0+
-\left[\psi^*\mathbf d+\psi\mathbf d^*
-+i\mathbf d\times\mathbf d^*\right]\cdot\boldsymbol\sigma.
+&#92;boxed{
+&#92;Delta&#92;Delta^&#92;dagger=
+(|&#92;psi|^2+|&#92;mathbf d|^2)&#92;sigma_0+
+&#92;left[&#92;psi^*&#92;mathbf d+&#92;psi&#92;mathbf d^*
++i&#92;mathbf d&#92;times&#92;mathbf d^*&#92;right]&#92;cdot&#92;boldsymbol&#92;sigma.
 }
 
 $$
@@ -399,9 +399,9 @@ $$
 <div class="gl-display-math">
 $$
 
-\boxed{
-\psi^*\mathbf d+\psi\mathbf d^*
-+i\mathbf d\times\mathbf d^*=0.
+&#92;boxed{
+&#92;psi^*&#92;mathbf d+&#92;psi&#92;mathbf d^*
++i&#92;mathbf d&#92;times&#92;mathbf d^*=0.
 }
 
 $$
@@ -419,7 +419,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\mathbf k\longrightarrow-\mathbf k.
+&#92;mathbf k&#92;longrightarrow-&#92;mathbf k.
 
 $$
 </div>
@@ -430,7 +430,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta(-\mathbf k)=+\Delta(\mathbf k),
+&#92;Delta(-&#92;mathbf k)=+&#92;Delta(&#92;mathbf k),
 
 $$
 </div>
@@ -441,7 +441,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta(-\mathbf k)=-\Delta(\mathbf k).
+&#92;Delta(-&#92;mathbf k)=-&#92;Delta(&#92;mathbf k).
 
 $$
 </div>
@@ -458,7 +458,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta(\mathbf k)=-\Delta^T(-\mathbf k).
+&#92;Delta(&#92;mathbf k)=-&#92;Delta^T(-&#92;mathbf k).
 
 $$
 </div>
@@ -469,7 +469,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\psi(-\mathbf k)=+\psi(\mathbf k).
+&#92;psi(-&#92;mathbf k)=+&#92;psi(&#92;mathbf k).
 
 $$
 </div>
@@ -482,7 +482,7 @@ $$
 <div class="gl-display-math">
 $$
 
-\mathbf d(-\mathbf k)=-\mathbf d(\mathbf k).
+&#92;mathbf d(-&#92;mathbf k)=-&#92;mathbf d(&#92;mathbf k).
 
 $$
 </div>
@@ -495,12 +495,12 @@ $$
 <div class="gl-display-math">
 $$
 
-\boxed{
-\begin{array}{c|c|c}
-\text{自旋结构}&\text{动量宇称}&\text{通常的称呼}\\ \hline
-\text{单重态}&\text{偶}&\text{偶宇称单重态}\\
-\text{三重态}&\text{奇}&\text{奇宇称三重态}
-\end{array}}
+&#92;boxed{
+&#92;begin{array}{c|c|c}
+&#92;text{自旋结构}&&#92;text{动量宇称}&&#92;text{通常的称呼}&#92;&#92; &#92;hline
+&#92;text{单重态}&&#92;text{偶}&&#92;text{偶宇称单重态}&#92;&#92;
+&#92;text{三重态}&&#92;text{奇}&&#92;text{奇宇称三重态}
+&#92;end{array}}
 
 $$
 </div>
@@ -527,10 +527,10 @@ Pauli 反对称性约束涉及自旋、动量、轨道和频率的全部交换�
 <div class="gl-display-math">
 $$
 
-(\text{自旋交换})\times
-(\text{轨道交换})\times
-(\text{动量宇称})\times
-(\text{频率宇称})=-1.
+(&#92;text{自旋交换})&#92;times
+(&#92;text{轨道交换})&#92;times
+(&#92;text{动量宇称})&#92;times
+(&#92;text{频率宇称})=-1.
 
 $$
 </div>
@@ -576,8 +576,8 @@ $$
 <div class="gl-display-math">
 $$
 
-\Delta\Delta^\dagger=
-|\mathbf d|^2\sigma_0+\mathbf q\cdot\boldsymbol\sigma.
+&#92;Delta&#92;Delta^&#92;dagger=
+|&#92;mathbf d|^2&#92;sigma_0+&#92;mathbf q&#92;cdot&#92;boldsymbol&#92;sigma.
 
 $$
 </div>
@@ -588,10 +588,10 @@ $$
 <div class="gl-display-math">
 $$
 
-\boxed{
-E_\pm(\mathbf k)=
-\sqrt{\xi_{\mathbf k}^2+|\mathbf d(\mathbf k)|^2
-\pm|\mathbf q(\mathbf k)|}.
+&#92;boxed{
+E_&#92;pm(&#92;mathbf k)=
+&#92;sqrt{&#92;xi_{&#92;mathbf k}^2+|&#92;mathbf d(&#92;mathbf k)|^2
+&#92;pm|&#92;mathbf q(&#92;mathbf k)|}.
 }
 
 $$
