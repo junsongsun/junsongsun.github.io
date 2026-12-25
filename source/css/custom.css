@@ -153,3 +153,17 @@
   .home-about { grid-template-columns:1fr;gap:.75rem; }
   .home-about>a { grid-column:auto; }
 }
+
+
+/* Make the custom research landing page independent of Butterfly's blog chrome. */
+body:has(.research-home) #page-header { display: none !important; }
+body:has(.research-home) #aside-content { display: none !important; }
+body:has(.research-home) #content-inner { max-width: 1240px; }
+body:has(.research-home) #recent-posts { width: 100%; }
+body:has(.research-home) #recent-posts > .recent-post-item { display: none; }
+body:has(.research-home) #recent-posts .research-home { display: block; }
+body:has(.research-home) #content-inner { padding-top: 2.2rem; }
+body:has(.research-home) #article-container { padding: 0; }
+@media (max-width: 768px) {
+  body:has(.research-home) #content-inner { padding: 1rem; }
+}
