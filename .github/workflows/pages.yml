@@ -29,6 +29,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install Butterfly theme files
+        run: |
+          mkdir -p themes/butterfly
+          cp -R node_modules/hexo-theme-butterfly/. themes/butterfly/
+          test -f themes/butterfly/layout/index.ejs
+          npm ls hexo-renderer-marked hexo-theme-butterfly
+
       - name: Generate static site
         run: npm run build
 
