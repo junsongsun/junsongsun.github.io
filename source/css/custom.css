@@ -348,3 +348,82 @@ body.home-landing { background: #f6f8fb !important; }
 @media (max-width: 768px) {
   body.home-landing #content-inner { width: calc(100% - 28px) !important; padding-top: 18px !important; }
 }
+
+
+/* Correct homepage selectors for Butterfly's PAGE layout (not its post list). */
+body.home-landing {
+  background: #f4f7fb !important;
+}
+body.home-landing #page-header {
+  display: none !important;
+}
+body.home-landing #aside-content {
+  display: none !important;
+}
+body.home-landing #content-inner {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 34px 24px 72px !important;
+}
+body.home-landing #page {
+  display: block !important;
+  float: none !important;
+  width: min(100%, 1240px) !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.home-landing #article-container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.home-landing .research-home {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+}
+body.home-landing .research-hero-v2 {
+  display: grid !important;
+  width: 100% !important;
+}
+body.home-landing .research-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 18px !important;
+}
+body.home-landing .research-card {
+  display: block !important;
+  min-height: 220px !important;
+}
+body.home-landing .home-knowledge {
+  display: grid !important;
+  grid-template-columns: 1.05fr .95fr !important;
+  gap: 36px !important;
+}
+body.home-landing .latest-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+}
+body.home-landing .home-about {
+  display: flex !important;
+}
+@media (max-width: 850px) {
+  body.home-landing #content-inner { padding: 20px 16px 48px !important; }
+  body.home-landing .research-grid { grid-template-columns: 1fr !important; }
+  body.home-landing .home-knowledge { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 600px) {
+  body.home-landing #content-inner { padding: 12px 10px 36px !important; }
+  body.home-landing .latest-grid { grid-template-columns: 1fr !important; }
+  body.home-landing .home-about { display: block !important; }
+}
