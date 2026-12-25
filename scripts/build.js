@@ -195,11 +195,27 @@ async function build() {
     pairingArticleHasNormalizedDisplayMath: (pairingHtml.match(/class="gl-display-math"/g) || []).length >= 8,
     pairingArticleHasMathJax: pairingHead.includes('MathJax-script') && pairingHead.includes('mathjax@3.2.2'),
     pairingArticleHasLanguageSwitch: pairingHtml.includes('/zh/spin-singlet-triplet-unitary-pairing/'),
+    pairingArticleHasNambuDisplayMath: (() => {
+      const start = pairingHtml.indexOf('Nambu basis');
+      const mathStart = pairingHtml.indexOf('<div class="gl-display-math">', start);
+      const mathEnd = pairingHtml.indexOf('</div>', mathStart);
+      return start >= 0 && mathStart > start && mathEnd > mathStart &&
+        pairingHtml.slice(mathStart, mathEnd).includes('\\\\Psi_{\\\\mathbf k}') &&
+        !/<p>[\\s\\S]*?\\$\\$[\\s\\S]*?<\\/p>/.test(pairingHtml);
+    })(),
     pairingZhArticleBytes: Buffer.byteLength(pairingZhHtml),
     pairingZhHasContent: pairingZhHtml.includes('BdG') && pairingZhHtml.includes('偶宇称') && pairingZhHtml.includes('非幺正'),
     pairingZhHasNormalizedDisplayMath: (pairingZhHtml.match(/class="gl-display-math"/g) || []).length >= 8,
     pairingZhHasMathJax: pairingZhHead.includes('MathJax-script') && pairingZhHead.includes('mathjax@3.2.2'),
     pairingZhHasLanguageSwitch: pairingZhHtml.includes('/2026/12/25/spin-singlet-triplet-unitary-pairing/'),
+    pairingZhHasNambuDisplayMath: (() => {
+      const start = pairingZhHtml.indexOf('Nambu 基底');
+      const mathStart = pairingZhHtml.indexOf('<div class="gl-display-math">', start);
+      const mathEnd = pairingZhHtml.indexOf('</div>', mathStart);
+      return start >= 0 && mathStart > start && mathEnd > mathStart &&
+        pairingZhHtml.slice(mathStart, mathEnd).includes('\\\\Psi_{\\\\mathbf k}') &&
+        !/<p>[\\s\\S]*?\\$\\$[\\s\\S]*?<\\/p>/.test(pairingZhHtml);
+    })(),
     missingFiles
   };
   console.log('SITE_CHECK', JSON.stringify(checks));
@@ -236,11 +252,13 @@ async function build() {
     !checks.pairingArticleHasNormalizedDisplayMath ||
     !checks.pairingArticleHasMathJax ||
     !checks.pairingArticleHasLanguageSwitch ||
+    !checks.pairingArticleHasNambuDisplayMath ||
     checks.pairingZhArticleBytes < 10000 ||
     !checks.pairingZhHasContent ||
     !checks.pairingZhHasNormalizedDisplayMath ||
     !checks.pairingZhHasMathJax ||
     !checks.pairingZhHasLanguageSwitch ||
+    !checks.pairingZhHasNambuDisplayMath ||
     missingFiles.length
   ) {
     throw new Error('Generated site failed structural/content validation; refusing to deploy.');
